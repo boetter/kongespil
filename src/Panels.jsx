@@ -5,7 +5,10 @@ import {
   ChevronLeft,
   BookOpen,
   Home,
-  ScrollText,
+  List,
+  BookA,
+  Star,
+  ChevronDown,
   Trophy,
   GraduationCap,
   Search,
@@ -15,7 +18,8 @@ import {
   ExternalLink,
   X,
 } from 'lucide-react'
-import { art, Art, Portrait, Kicker, Stars, Primary, Coin, Circle } from './UI'
+import { lookup, nearbyTerms } from './knowledge'
+import { Mark, art, Art, Portrait, Kicker, Stars, Primary, Coin, Circle } from './UI'
 import { rulers, getRuler, total, eras } from './content'
 import reading from './content/reading'
 import bonusGames from './content/bonus'
@@ -118,6 +122,18 @@ function Biography({ p, inspect, person: r, select, startBonus }) {
       <p>{r.intro}</p>
       <p>{r.legacy}</p>
       <p>{r.transition}</p>
+      <details className="review">
+        <summary>
+          Baggrund for opgaverne <ChevronDown size={17} />
+        </summary>
+        {[...r.tasks, ...(bonusGames[r.id] ? [bonusGames[r.id]] : [])].map((task) => (
+          <div key={task.title}>
+            <h3>{task.title}</h3>
+            <p>{task.context}</p>
+            <p>{task.fact}</p>
+          </div>
+        ))}
+      </details>
       {p.scores[r.id] && (
         <>
           <Stars n={p.stars[r.id]} />
@@ -136,7 +152,7 @@ function Biography({ p, inspect, person: r, select, startBonus }) {
       )}
       {p.scores[r.id] && bonusGames[r.id] && (
         <button className="bonusLink" onClick={() => startBonus(r.id)}>
-          <Art name="star" />
+          <Star fill="currentColor" />
           Bonus · {bonusGames[r.id].title}
         </button>
       )}
@@ -159,7 +175,7 @@ function Trophies({ p, inspect, startBonus }) {
       <div className="totals">
         <Coin value={displayedGold(p)} />
         <span>
-          <Art name="star" />
+          <Star fill="currentColor" />
           {sum(p.stars)} / 162
         </span>
       </div>
@@ -312,23 +328,80 @@ function Practice({ p, record, close }) {
           </Primary>
         </>
       ) : (
-        <p className="tip">Vælg et portræt. Din træning påvirker ikke dine mønter.</p>
+        <>
+          <p className="tip">Vælg et portræt. Din træning påvirker ikke dine mønter.</p>
+          <details key={r.id} className="review">
+            <summary>
+              Læs om tronskiftet <ChevronDown size={17} />
+            </summary>
+            <p>{r.transition}</p>
+          </details>
+        </>
       )}
     </div>
   )
 }
+function Dictionary({ near }) {
+  const [query, setQuery] = useState('')
+  const entries = lookup(query)
+  const related = query.trim() ? [] : nearbyTerms(JSON.stringify(near))
+  const other = entries.filter((entry) => !related.includes(entry))
+  const explain = ({ word, meaning }) => (
+    <details key={word} className="term" open={query.trim() !== '' && entries.length === 1}>
+      <summary>
+        {word}
+        <ChevronDown size={18} />
+      </summary>
+      <p>{meaning}</p>
+    </details>
+  )
+  return (
+    <article className="dictionary">
+      <Kicker>Danmarkshistorien</Kicker>
+      <h1>Ordbog</h1>
+      <div className="search">
+        <Search size={20} />
+        <input
+          aria-label="Søg i ordbogen"
+          type="search"
+          placeholder="Søg på fx ting eller brudsølv"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+      </div>
+      {related.length > 0 && (
+        <>
+          <h2>Ord fra kapitlet</h2>
+          {related.map(explain)}
+        </>
+      )}
+      <h2>
+        {query.trim() ? 'Søgeresultater' : 'Flere historiske ord'} <span>{other.length}</span>
+      </h2>
+      {other.map(explain)}
+      {!entries.length && <p>Ingen ord fundet. Prøv begyndelsen af ordet eller et andet søgeord.</p>}
+    </article>
+  )
+}
+
 function Guide() {
   return (
     <article>
       <h1>Sådan spiller du</h1>
       <p>
-        Du begynder som Gorm. Løs to opgaver, find en skat og giv kronen videre. Brug bogrullen på
-        tidslinjen til at springe tilbage eller læse om kommende regenter.
+        Du begynder som Gorm. Løs to opgaver, find en skat og giv kronen videre. Vælg Vis alle på
+        forsiden for at springe tilbage eller læse om kommende regenter.
+      </p>
+      <h2>Når du er i tvivl</h2>
+      <p>
+        Åbn Baggrund ved en opgave for at få de historiske oplysninger, du skal bruge. Hjælp forklarer,
+        hvordan du spiller. I Ordbog finder du ord fra dit kapitel og kan søge i alle forklaringerne.
+        Alle tre dele er gratis og virker offline.
       </p>
       <h2>Mønter og stjerner</h2>
       <p>
-        Du får op til 100 guldmønter pr. opgave. Et forkert forsøg koster 10, og første brug af hjælp
-        koster 15. Du får altid mindst 50 for en løst opgave. Hjælpen står ved opgaveteksten.
+        Du får op til 100 guldmønter pr. opgave. Et forkert forsøg koster 10, og et ekstra spor koster
+        op til 15. Du får altid mindst 50 for en løst opgave. Prisen står på knappen Vis spor.
       </p>
       <p>
         200 mønter giver tre stjerner. Fra 160 får du to, og resten giver én. Din bedste samlede score
@@ -370,7 +443,8 @@ function Sources() {
       <h2>Billeder og fortælling</h2>
       <p>
         Portrætter, genstande og landskaber er AI-tegnede fortolkninger. De ældste regenters udseende er
-        ukendt. Runerne på de malede sten er dekorative. Spillets talgåder og scener er dramatiserede.
+        ukendt. Runerne på billederne af stenene er dekorative. Spillets talgåder og scener er
+        dramatiserede.
       </p>
       <h2>Læs videre</h2>
       <p>
@@ -406,7 +480,7 @@ function Sources() {
     </article>
   )
 }
-export default function Panels({ panel, open, close, p, home, select, startBonus, record }) {
+export default function Panels({ panel, near, open, close, p, home, select, startBonus, record }) {
   const [person, inspect] = useState(typeof panel === 'number' ? panel : null)
   const ref = useRef(null),
     previousScroll = useRef(0)
@@ -466,11 +540,12 @@ export default function Panels({ panel, open, close, p, home, select, startBonus
           <div hidden={!!person}>
             {panel === 'menu' && (
               <div className="menu">
-                <Art name="crown" className="regalia" />
+                <Mark className="regalia" />
                 <h1>Kongerækken</h1>
                 <div className="menuList">
                   {[
-                    ['timeline', ScrollText, 'Hele kongerækken'],
+                    ['timeline', List, 'Hele kongerækken'],
+                    ['dictionary', BookA, 'Ordbog'],
                     ['trophies', Trophy, 'Skatkammeret'],
                     ['train', GraduationCap, 'Træn rækkefølgen'],
                     ['guide', Info, 'Sådan spiller du'],
@@ -492,6 +567,7 @@ export default function Panels({ panel, open, close, p, home, select, startBonus
             {panel === 'trophies' && <Trophies p={p} inspect={remember} startBonus={startBonus} />}
             {panel === 'train' && <Practice p={p} record={record} close={close} />}
             {panel === 'guide' && <Guide />}
+            {panel === 'dictionary' && <Dictionary near={near} />}
             {panel === 'sources' && <Sources />}
           </div>
           {person && (

@@ -4,14 +4,14 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 9px;
-  color: var(--cream);
+  color: var(--text);
   font-size: 15px;
   line-height: 1.15;
   font-variant-numeric: tabular-nums;
-  --bonus-line: rgba(235, 208, 154, 0.32);
-  --bonus-tile: #132c3b;
+  --bonus-line: #ffffff3a;
+  --bonus-tile: #1c2327;
   --bonus-faint: #abc2cc;
-  --bonus-active: #805724;
+  --bonus-active: #653220;
 }
 .bonus-board,
 .bonus-board * {
@@ -50,8 +50,8 @@
   z-index: 3;
 }
 .bonus-board button[aria-pressed='true']:not(.primary) {
-  border-color: var(--gold);
-  color: #fff3cc;
+  border-color: var(--accent);
+  color: white;
   background: var(--bonus-active);
 }
 .bonus-board .bonus-submit {
@@ -68,7 +68,7 @@
   min-height: 38px;
 }
 .bonus-result strong {
-  color: var(--gold);
+  color: var(--accent);
   margin-right: auto;
   font-size: 16px;
 }
@@ -89,11 +89,11 @@
   min-height: 54px;
 }
 .bonus-bells button.bonus-suggest:not(.primary) {
-  outline: 2px dashed var(--gold);
+  outline: 2px dashed var(--accent);
   outline-offset: -4px;
 }
 .bonus-bells button[aria-pressed='true'] svg {
-  color: var(--gold);
+  color: var(--accent);
 }
 .bonus-bells button[aria-pressed='false'] svg {
   color: var(--bonus-faint);
@@ -143,7 +143,7 @@
   width: 10px;
   height: 10px;
   transform: rotate(45deg);
-  border: 2px solid var(--cream);
+  border: 2px solid var(--text);
   background-color: #df2227;
   z-index: 1;
 }
@@ -165,8 +165,8 @@
 }
 .bonus-union button[data-linked='true']:not(.primary),
 .bonus-terminal[data-linked='true'] {
-  color: var(--gold);
-  border-color: #a58547;
+  color: var(--accent);
+  border-color: #ffffff45;
 }
 .bonus-union > * > svg {
   position: absolute;
@@ -202,7 +202,7 @@
   border: 1px solid var(--bonus-line);
 }
 .bonus-bank[data-light='true'] {
-  border-color: #b08a50;
+  border-color: #ffffff45;
 }
 .bonus-bank > span:first-child {
   font-size: 14px;
@@ -212,7 +212,7 @@
 .bonus-bank > span:first-child svg {
   display: block;
   margin: 5px auto 0;
-  color: var(--gold);
+  color: var(--accent);
 }
 .bonus-bank button:not(.primary),
 .bonus-empty {
@@ -249,7 +249,7 @@
   color: var(--bonus-faint);
 }
 .bonus-chamber[data-passed='true'] b {
-  color: var(--gold);
+  color: var(--accent);
 }
 .bonus-chamber > div {
   display: grid;
@@ -262,10 +262,10 @@
   border-radius: 2px;
 }
 .bonus-chamber i[data-yes='true'] {
-  background: var(--gold);
+  background: var(--accent);
 }
 .bonus-chamber i:nth-child(5) {
-  outline: 1px solid var(--cream);
+  outline: 1px solid var(--text);
   outline-offset: 1px;
 }
 .bonus-policy {
@@ -283,8 +283,8 @@
 }
 @media (hover: hover) {
   .bonus-board button:not(.primary):hover:enabled {
-    color: var(--gold);
-    border-color: var(--gold);
+    color: var(--accent);
+    border-color: var(--accent);
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import bonus from '../src/content/bonus.js'
 import { rulers } from '../src/content/index.js'
 
 const text = (s) => typeof s === 'string' && s.trim().length > 0
@@ -26,8 +27,9 @@ function fields(obj, keys) {
   for (const key of keys) assert(text(obj[key]), `Mangler teksten i ${key}`)
 }
 
+const taskFields = ['kind', 'title', 'prompt', 'context', 'hint', 'fact']
 function verifyTask(t) {
-  fields(t, ['kind', 'title', 'prompt', 'hint', 'fact'])
+  fields(t, taskFields)
   switch (t.kind) {
     case 'cipher':
       assert(/^[A-ZÆØÅ]{4,10}$/.test(t.word) && new Set(t.word).size > 1)
@@ -140,8 +142,16 @@ for (const [i, r] of rulers.entries()) {
   }
 }
 
+for (const [id, task] of Object.entries(bonus)) {
+  assert(
+    rulers.some((r) => r.id === Number(id)),
+    'Bonusspil uden regent'
+  )
+  fields(task, taskFields)
+}
 const images = rulers.flatMap(({ id }) => [String(id), 'r' + id])
 for (let i = 1; i <= 8; i++) images.push('land' + i)
+images.push('borg', 'gorm', 'phone1', 'phone2', 'phone3')
 for (const name of images) {
   const file = `public/art/${name}.webp`
   const b = readFileSync(file)
@@ -154,5 +164,5 @@ for (const name of images) {
   )
 }
 console.log(
-  `Tjekket ${rulers.length} regenter, ${kinds.length} opgaver, ${new Set(kinds).size} spiltyper og ${images.length} billeder.`
+  `Tjekket ${rulers.length} regenter, ${kinds.length} opgaver, ${Object.keys(bonus).length} bonusspil, ${new Set(kinds).size} spiltyper og ${images.length} billeder.`
 )

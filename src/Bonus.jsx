@@ -260,7 +260,7 @@ function Union({ win, miss, help }) {
         onClick={() =>
           count === 3
             ? win()
-            : miss('Der mangler forbindelse. Følg en linje fra kronen, indtil guldet stopper.')
+            : miss('Der mangler forbindelse. Følg en orange linje fra kronen, til den stopper.')
         }
       >
         Saml unionen
