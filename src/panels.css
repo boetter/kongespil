@@ -1,0 +1,374 @@
+dialog {
+  padding: 0;
+  position: fixed;
+  inset: 0;
+  background: #061521;
+  color: var(--cream);
+  border: none;
+  margin: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #031321;
+}
+.panel {
+  padding-top: 0;
+  display: block;
+  min-height: 100%;
+  background-image: linear-gradient(#07182bab, #051522ef), url('/art/phone3.webp');
+  background-size: cover;
+  background-attachment: fixed;
+}
+.panelBar {
+  position: sticky;
+  z-index: 4;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(10px + env(safe-area-inset-top)) 4% 10px;
+  background: linear-gradient(#061523 65%, #06152300);
+}
+.panelBar .round {
+  font: 400 33px/1 var(--sans);
+  width: 43px;
+  height: 43px;
+}
+.panelBar .round span {
+  margin-top: -4px;
+}
+.panelBar .plain {
+  padding-left: 0;
+  font-size: 18px;
+}
+.panelBody {
+  margin: 0 auto;
+  width: min(90%, 650px);
+  padding-bottom: 32px;
+}
+.panelBody h1 {
+  margin: 0.22em auto 0.48em;
+}
+.panelBody h2 {
+  font-size: 30px;
+}
+.panelBody h3 {
+  color: var(--gold);
+  font-size: 25px;
+}
+.panelBody p,
+article li {
+  margin: 0.8em auto;
+  font-size: 18px;
+  line-height: 1.4;
+}
+.panelBody article {
+  text-align: left;
+}
+.panelBody article h2 {
+  color: var(--gold);
+  margin-top: 30px;
+}
+article ul {
+  padding-left: 25px;
+}
+.panelBody .tip {
+  color: #e4d6c3;
+  font-size: 16px;
+}
+.menu {
+  max-width: 470px;
+  margin: 6vh auto;
+}
+.menu h1 {
+  font-size: clamp(39px, 8vw, 60px);
+}
+.regalia {
+  width: 75px;
+  margin: auto;
+}
+.menuList {
+  margin: 30px auto;
+}
+.row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-align: left;
+  padding: 13px 10px;
+  border-bottom: 1px solid #d6aa6a47;
+  --medal: 53px;
+  color: var(--gold);
+}
+.row > span:not(.portrait, .coins) {
+  font: 700 23px/1.1 var(--serif);
+  flex: 1;
+  color: var(--cream);
+}
+.row small,
+.row .coins {
+  font: 400 16px/1.2 var(--sans);
+}
+.row small {
+  margin-top: 4px;
+}
+.row:hover {
+  background: #ffe5a705;
+}
+.row .stars {
+  gap: 2px;
+}
+.row .stars img {
+  width: 16px;
+}
+.row .award {
+  object-fit: contain;
+  width: 51px;
+  height: 51px;
+}
+.totals,
+.totals > span,
+.search,
+.tabs,
+.cycle,
+.source,
+.treasure,
+.candidates {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.totals {
+  gap: 30px;
+}
+.totals > span {
+  gap: 10px;
+  font: 700 23px var(--serif);
+  font-variant-numeric: lining-nums;
+  color: var(--gold);
+}
+.totals img {
+  width: 27px;
+}
+.tabs,
+.search {
+  margin: 24px auto 16px;
+  gap: 6px;
+  border-bottom: 1px solid #bd91466b;
+}
+.tabs button {
+  flex: 1;
+  padding: 12px 0;
+  font: 600 17px var(--sans);
+  border-bottom: 2px solid transparent;
+}
+.tabs button[aria-pressed='true'] {
+  color: var(--gold);
+  border-color: currentColor;
+}
+.collection {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px 10px;
+}
+.collection button {
+  font: 600 17px/1.13 var(--sans);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+.collection .relic {
+  width: 100%;
+  max-width: 128px;
+}
+.search {
+  padding: 4px 10px;
+  background: #04101c80;
+  gap: 8px;
+  color: var(--gold);
+  border: 1px solid #bf9858;
+  border-radius: 8px;
+}
+.search input,
+.search select {
+  width: 50%;
+  min-width: 0;
+  background: #071623;
+  border: none;
+  padding: 9px 0;
+  color: var(--cream);
+  font-size: 16px;
+}
+.search select {
+  width: 40%;
+  color: var(--gold);
+}
+.search input::placeholder {
+  color: #d5c7b9;
+}
+.era {
+  margin: 26px 0 0;
+  padding: 52px 20px 14px;
+  text-align: left;
+  background:
+    linear-gradient(#06132300, #071726eb 44%, #071726 90%),
+    var(--land) center 45% / cover;
+  border-radius: 11px;
+}
+.era h2 {
+  color: var(--gold);
+  text-shadow: 0 2px 6px black;
+}
+.era p {
+  margin: 7px 0;
+  font-size: 17px;
+}
+.gap {
+  color: var(--gold);
+  padding: 17px 0;
+  background: #fbc4640c;
+}
+.cycle {
+  margin: 23px auto;
+  gap: 22px;
+  --medal: min(39vw, 210px);
+}
+.cycle .round {
+  width: 42px;
+  height: 42px;
+}
+.bio h1 {
+  margin-bottom: 7px;
+}
+.bio .stars img {
+  width: 31px;
+}
+.treasure {
+  margin: 8px auto;
+  color: var(--gold);
+  font: 700 23px var(--serif);
+}
+.treasure img {
+  width: 85px;
+}
+.source {
+  font-size: 16px;
+  margin: 25px auto;
+  gap: 6px;
+  line-height: 1.24;
+}
+.wreath {
+  width: 125px;
+  margin: 25px auto;
+}
+.panel .plain {
+  margin: 0 auto;
+}
+.panelBar .plain {
+  margin: 0;
+}
+.train > .portrait {
+  --medal: min(29vw, 150px);
+  margin: 24px auto;
+}
+.train h1 {
+  font-size: clamp(34px, 7vw, 46px);
+}
+.candidates {
+  gap: 2%;
+  align-items: flex-start;
+  margin: 22px auto;
+  --medal: min(23vw, 115px);
+}
+.candidates button {
+  width: 31%;
+  font: 700 clamp(17px, 4.8vw, 24px)/1 var(--serif);
+  text-wrap: balance;
+}
+.candidates .portrait {
+  margin: 0 auto 13px;
+}
+.candidates .yes {
+  color: #a1ffcc;
+  opacity: 1;
+}
+.candidates .yes .portrait {
+  box-shadow: 0 0 12px #61e7b6;
+  border-color: #95ffce;
+}
+.candidates .no {
+  opacity: 1;
+  color: #ffaf99;
+}
+@media (max-width: 500px) {
+  .row {
+    padding: 11px 3px;
+    gap: 10px;
+    --medal: 45px;
+  }
+  .row > span:not(.portrait, .coins) {
+    font-size: 21px;
+  }
+  .row small {
+    font-size: 15px;
+  }
+  .row .stars img {
+    width: 12px;
+  }
+  .row .award {
+    width: 43px;
+    height: 43px;
+  }
+  .panelBody .kicker {
+    font-size: 14px;
+  }
+  .panelBody h1 {
+    font-size: 40px;
+  }
+  .menu {
+    margin: 2vh auto;
+  }
+  .menuList .row {
+    padding: 17px 8px;
+  }
+  .tabs button {
+    font-size: 16px;
+  }
+}
+.panel {
+  padding-top: 0;
+  display: block;
+  min-height: 100%;
+  isolation: isolate;
+  background: #071625;
+}
+.panel:before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(#081622aa 10%, #061422b5 70%, #071625e0),
+    url('/art/phone3.webp') center/cover no-repeat;
+}
+.panelBar {
+  padding-inline: max(4%, calc((100vw - 830px) / 2));
+  background: linear-gradient(#061523 78%, transparent);
+}
+.panelBar .round {
+  border-width: 1px;
+}
+.era {
+  background:
+    linear-gradient(#06132300, #071726bd 43%, #071726 91%),
+    var(--land) center 48% / cover;
+}
+.row .award {
+  mask-image: radial-gradient(closest-side, #000 72%, transparent);
+}
