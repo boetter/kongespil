@@ -2,8 +2,8 @@ dialog {
   padding: 0;
   position: fixed;
   inset: 0;
-  background: #061521;
-  color: var(--cream);
+  background: var(--ink);
+  color: var(--text);
   border: none;
   margin: 0;
   width: 100vw;
@@ -13,15 +13,7 @@ dialog {
   overscroll-behavior: contain;
 }
 dialog::backdrop {
-  background: #031321;
-}
-.panel {
-  padding-top: 0;
-  display: block;
-  min-height: 100%;
-  background-image: linear-gradient(#07182bab, #051522ef), url('/art/phone3.webp');
-  background-size: cover;
-  background-attachment: fixed;
+  background: var(--ink);
 }
 .panelBar {
   position: sticky;
@@ -57,7 +49,7 @@ dialog::backdrop {
   font-size: 30px;
 }
 .panelBody h3 {
-  color: var(--gold);
+  color: var(--accent);
   font-size: 25px;
 }
 .panelBody p,
@@ -70,14 +62,14 @@ article li {
   text-align: left;
 }
 .panelBody article h2 {
-  color: var(--gold);
+  color: var(--accent);
   margin-top: 30px;
 }
 article ul {
   padding-left: 25px;
 }
 .panelBody .tip {
-  color: #e4d6c3;
+  color: var(--muted);
   font-size: 16px;
 }
 .menu {
@@ -103,12 +95,12 @@ article ul {
   padding: 13px 10px;
   border-bottom: 1px solid #d6aa6a47;
   --medal: 53px;
-  color: var(--gold);
+  color: var(--accent);
 }
 .row > span:not(.portrait, .coins) {
-  font: 700 23px/1.1 var(--serif);
+  font: 650 20px/1.18 var(--sans);
   flex: 1;
-  color: var(--cream);
+  color: var(--text);
 }
 .row small,
 .row .coins {
@@ -118,7 +110,7 @@ article ul {
   margin-top: 4px;
 }
 .row:hover {
-  background: #ffe5a705;
+  background: #ffffff09;
 }
 .row .stars {
   gap: 2px;
@@ -148,9 +140,9 @@ article ul {
 }
 .totals > span {
   gap: 10px;
-  font: 700 23px var(--serif);
+  font: 700 23px var(--sans);
   font-variant-numeric: lining-nums;
-  color: var(--gold);
+  color: var(--accent);
 }
 .totals img {
   width: 27px;
@@ -168,7 +160,7 @@ article ul {
   border-bottom: 2px solid transparent;
 }
 .tabs button[aria-pressed='true'] {
-  color: var(--gold);
+  color: var(--accent);
   border-color: currentColor;
 }
 .collection {
@@ -191,7 +183,7 @@ article ul {
   padding: 4px 10px;
   background: #04101c80;
   gap: 8px;
-  color: var(--gold);
+  color: var(--accent);
   border: 1px solid #bf9858;
   border-radius: 8px;
 }
@@ -202,12 +194,12 @@ article ul {
   background: #071623;
   border: none;
   padding: 9px 0;
-  color: var(--cream);
+  color: var(--text);
   font-size: 16px;
 }
 .search select {
   width: 40%;
-  color: var(--gold);
+  color: var(--accent);
 }
 .search input::placeholder {
   color: #d5c7b9;
@@ -217,12 +209,12 @@ article ul {
   padding: 52px 20px 14px;
   text-align: left;
   background:
-    linear-gradient(#06132300, #071726eb 44%, #071726 90%),
+    linear-gradient(#0a0b0c00, #181f24d9 44%, #181f24 90%),
     var(--land) center 45% / cover;
   border-radius: 11px;
 }
 .era h2 {
-  color: var(--gold);
+  color: var(--accent);
   text-shadow: 0 2px 6px black;
 }
 .era p {
@@ -230,9 +222,9 @@ article ul {
   font-size: 17px;
 }
 .gap {
-  color: var(--gold);
+  color: var(--accent);
   padding: 17px 0;
-  background: #fbc4640c;
+  background: #ff62350f;
 }
 .cycle {
   margin: 23px auto;
@@ -251,8 +243,8 @@ article ul {
 }
 .treasure {
   margin: 8px auto;
-  color: var(--gold);
-  font: 700 23px var(--serif);
+  color: var(--accent);
+  font: 700 23px var(--sans);
 }
 .treasure img {
   width: 85px;
@@ -288,7 +280,7 @@ article ul {
 }
 .candidates button {
   width: 31%;
-  font: 700 clamp(17px, 4.8vw, 24px)/1 var(--serif);
+  font: 700 clamp(17px, 4.8vw, 24px)/1 var(--sans);
   text-wrap: balance;
 }
 .candidates .portrait {
@@ -346,7 +338,8 @@ article ul {
   display: block;
   min-height: 100%;
   isolation: isolate;
-  background: #071625;
+  background: #0b0f12;
+  text-align: center;
 }
 .panel:before {
   content: '';
@@ -354,21 +347,154 @@ article ul {
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(#081622aa 10%, #061422b5 70%, #071625e0),
-    url('/art/phone3.webp') center/cover no-repeat;
+    linear-gradient(#080c0fbd, #0a0d10ee),
+    url('/art/phone3.webp') bottom/cover;
 }
 .panelBar {
   padding-inline: max(4%, calc((100vw - 830px) / 2));
-  background: linear-gradient(#061523 78%, transparent);
+  background: linear-gradient(#0b1014 75%, transparent);
 }
-.panelBar .round {
-  border-width: 1px;
+.panel .kicker {
+  justify-content: center;
 }
-.era {
-  background:
-    linear-gradient(#06132300, #071726bd 43%, #071726 91%),
-    var(--land) center 48% / cover;
+.panelBody h1 {
+  font-size: clamp(34px, 7.9vw, 50px);
 }
-.row .award {
+.panel .row .award {
   mask-image: radial-gradient(closest-side, #000 72%, transparent);
+}
+.panel .row .stars svg {
+  width: 15px;
+  height: 15px;
+}
+.panel .bio .stars {
+  font-size: 25px;
+  margin-top: 12px;
+}
+.totals svg {
+  width: 25px;
+  height: 25px;
+}
+.menu {
+  margin-top: 2svh;
+}
+.menu .regalia {
+  width: 52px;
+  margin: 0 auto 15px;
+}
+.row,
+.tabs {
+  border-color: var(--line);
+}
+.row span,
+.row small,
+.panel .tip {
+  color: var(--muted);
+}
+.search {
+  background: var(--surface);
+  border-color: #ffffff39;
+}
+.search input,
+.search select {
+  background: var(--surface);
+}
+.search input::placeholder {
+  color: var(--muted);
+}
+.search input {
+  flex: 1;
+}
+.panel .dictionary .search {
+  position: sticky;
+  top: calc(58px + env(safe-area-inset-top));
+  z-index: 3;
+  box-shadow: 0 -16px 0 #0b1014;
+}
+.panelBody .dictionary h2 {
+  font-size: 21px;
+  margin: 1.3em 0 0.45em;
+}
+.dictionary .kicker {
+  justify-content: flex-start;
+}
+.dictionary h2 span {
+  color: var(--muted);
+  font-size: 0.84em;
+  font-weight: 490;
+  margin-left: 0.4em;
+}
+.term {
+  border-bottom: 1px solid var(--line);
+}
+.term summary {
+  padding: 13px 0;
+  font-weight: 560;
+  font-size: 18px;
+}
+.term p,
+.review p {
+  color: #dde2e4;
+  font-size: 17px;
+}
+.term[open] summary {
+  color: var(--accent);
+}
+.term p {
+  margin: 0 0 18px;
+}
+.panel .review {
+  margin-top: 20px;
+}
+.panel .review h3 {
+  margin-top: 16px;
+  font-size: 20px;
+}
+.panel .review p {
+  font-size: 16px;
+  line-height: 1.35;
+  margin: 0.5em 0;
+}
+.panel .collection button {
+  font-size: 16px;
+  font-weight: 525;
+}
+.train .review {
+  margin-top: 0;
+}
+@media (max-width: 480px) {
+  .panel .row > span:not(.portrait, .coins) {
+    font-size: 18px;
+  }
+  .panel .row small {
+    font-size: 14px;
+  }
+  .panel .row .stars svg {
+    width: 12px;
+    height: 12px;
+  }
+  .panel .row .coins,
+  .panel .collection button,
+  .tabs button {
+    font-size: 14px;
+  }
+  .panel .row {
+    gap: 8px;
+  }
+  .panelBody p,
+  article li {
+    font-size: 16px;
+  }
+  .menuList .row {
+    padding-block: 14px;
+  }
+  .menuList {
+    margin-block: 18px;
+  }
+  .candidates button {
+    font-size: clamp(14px, 4vw, 18px);
+  }
+  .term summary {
+    font-size: 17px;
+  }
 }

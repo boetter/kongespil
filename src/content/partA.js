@@ -15,6 +15,8 @@ export default [
       {
         kind: 'budget',
         title: 'Fred for sølv',
+        context:
+          'Et lod er et gammelt vægtmål. En armring kunne være en opsparing, som ejeren brækkede lidt af, når han skulle betale. Stumper af ringe og andre sølvting kaldes brudsølv.',
         prompt:
           'På spillets vægt skal du afmåle præcis 28 lod sølv til en fredsaftale. Hvad lægger du i vægtskålen?',
         target: 28,
@@ -31,9 +33,11 @@ export default [
       {
         kind: 'seal',
         title: 'Kongens eget præg',
+        context:
+          'En penning var en lille mønt. Møntmesteren lagde en tynd skive sølv mellem to stempler. Et slag med hammeren pressede et billede og bogstaver ind i metallet.',
         prompt: 'Møntmesteren har skåret dit navn i stemplet. Giv tre sølvpenninge et tydeligt præg.',
         mark: 'Præg mønt',
-        hint: 'Vent ved kanten af guldfeltet. Slå til, når mærket er inde i feltet.',
+        hint: 'Vent ved kanten af det orange felt. Slå til, når mærket er inde i feltet.',
         fact: 'På en sjælden mønt fra Svends tid kan man læse både hans navn og hans titel som danernes konge. Mønten ligner en engelsk penning.',
       },
     ],
@@ -54,6 +58,8 @@ export default [
       {
         kind: 'pick',
         title: 'Hvem er hvem?',
+        context:
+          'To i familien hedder Harald. Harald Blåtand var far til Svend Tveskæg. Da Svend døde i 1014, blev du hans efterfølger i Danmark. Din bror Knud vandt England, mens du endnu levede.',
         prompt:
           'En skriver har blandet brødrenes bedrifter sammen. Knud blev engelsk konge i 1016. Hvilke to linjer hører til din historie?',
         options: [
@@ -69,6 +75,8 @@ export default [
       {
         kind: 'puzzle',
         title: 'Et ansigt uden vidner',
+        context:
+          'En krønike fortæller om begivenheder i tidsorden. En skriver kunne bruge mange sider på et slag og kun en enkelt linje på en konge. Hårfarve og næseform kan være gået tabt for altid.',
         prompt:
           'Saml spillets bud på dit portræt. Selv med alle brikkerne på plads er der noget, vi aldrig får at vide.',
         puzzleType: 'portrait',
@@ -93,6 +101,8 @@ export default [
       {
         kind: 'dial',
         title: 'Den tredje krone',
+        context:
+          'Du har allerede haft den engelske krone siden 1016 og den danske siden omkring 1018. Da paven i Rom kroner Konrad til kejser, mangler du stadig den norske krone.',
         prompt:
           'I 1027 er du i Rom til en kejserkroning. Året efter tager du magten i Norge. Find dit første år med alle tre riger.',
         min: 1014,
@@ -101,20 +111,22 @@ export default [
         value: 1028,
         unit: '',
         hint: 'Læg ét år til rejsen i 1027.',
-        fact: 'I 1028 blev Knud også norsk konge. Nordsøriget var flere riger med hver deres love og stormænd, bundet sammen af én konge.',
+        fact: 'I 1028 blev Knud også norsk konge. Hans tre riger kaldes samlet Nordsøriget. Hvert rige havde sine egne love og magtfulde familier.',
       },
       {
         kind: 'pair',
         title: 'Bud over havet',
+        context:
+          'I England kan et skib følge Themsen ind til London. I Danmark når man Roskilde ad en fjord på Sjælland. Længst mod nord ligger Nidaros ved en norsk fjord.',
         prompt:
-          'Tre bud venter ved kajen. Find det rige, hver by hører til. Nidaros er det gamle navn for Trondheim.',
+          'Tre sendebud venter ved kajen. Find det rige, hver by hører til. Nidaros er det gamle navn for Trondheim.',
         pairs: [
           ['London', 'England'],
           ['Nidaros', 'Norge'],
           ['Roskilde', 'Danmark'],
         ],
         hint: 'Trondheim ligger i Norge. Roskilde ligger på Sjælland.',
-        fact: 'Fra Rom sendte Knud et brev til sine engelske undersåtter. Han fortalte blandt andet, at han havde forhandlet bedre vilkår for rejsende.',
+        fact: 'Fra Rom sendte Knud et brev til folk i England. Han fortalte blandt andet, at han havde forhandlet bedre vilkår for rejsende.',
       },
     ],
   },
@@ -134,6 +146,8 @@ export default [
       {
         kind: 'chain',
         title: 'Den engelske trone',
+        context:
+          'Knud den Store døde i 1035. Harald Harefod fik magten i England, mens Hardeknud blev i Danmark. Da Harald døde, kom Hardeknud over havet. Edvard fulgte ham på tronen.',
         prompt:
           'Husk den engelske kongerække. Først din far, så din halvbror, så dig selv og til sidst din mors søn Edvard.',
         steps: ['Knud den Store', 'Harald Harefod', 'Hardeknud', 'Edvard'],
@@ -143,8 +157,10 @@ export default [
       {
         kind: 'sort',
         title: 'To grene af familien',
+        context:
+          'Du er barn af Knud den Store og Emma. Med Ælfgifu havde Knud også sønnen Harald Harefod. Emma havde været gift med kong Æthelred, og de to fik Edvard.',
         prompt:
-          'Del sporene efter dine halvbrødre. Du deler far med Harald Harefod og mor med Edvard, der er søn af Emma og Æthelred.',
+          'Sorter de fire sedler om dine halvbrødre efter den forælder, du har til fælles med hver af dem.',
         bins: ['Samme far', 'Samme mor'],
         items: [
           ['Harald Harefod', 0],
@@ -173,6 +189,8 @@ export default [
       {
         kind: 'weigh',
         title: 'To hoffer kalder',
+        context:
+          'Hoffet var de mennesker, der fulgte kongen på hans rejser. På et ting mødtes folk for at afgøre sager. I spillets rejseplan kan du nå to danske besøg på samme tid som ét norsk.',
         prompt:
           'I spillet tager en norsk rejse dobbelt så lang tid som en dansk. Fordel ni rejser, så du bruger lige lang tid i de to riger.',
         left: 'Norge',
@@ -185,6 +203,8 @@ export default [
       {
         kind: 'pick',
         title: 'Spor i sagaen',
+        context:
+          'En saga er en nordisk fortælling om fortiden. Den kunne gå fra mund til mund, før nogen skrev den på pergament af dyrehud. En samtale i sagaen kan være forfatterens bud på, hvad der blev sagt.',
         prompt:
           'En saga nedskrevet længe efter din død fortæller om din aftale med Hardeknud. Hvilken linje kan stå på museets skilt?',
         options: [
@@ -214,15 +234,19 @@ export default [
       {
         kind: 'cipher',
         title: 'Navnet i arven',
+        context:
+          'Endelsen »sen« betyder søn. En mand med navnet Knudsen kunne altså være søn af Knud. Hos Svend står der et kvindenavn foran »sen«, for hans mor havde kongeligt blod i årerne.',
         prompt:
           'Din mor var søster til Knud den Store. Find hendes fornavn gemt i dit eget tilnavn, Estridsen.',
         word: 'ESTRID',
         hint: 'Fjern endelsen »sen« fra Estridsen.',
-        fact: 'Svend var søn af Ulf jarl og Estrid. Tilnavnet Estridsen fremhæver hans kongelige slægt på mors side. Hans morfar var Svend Tveskæg.',
+        fact: 'Svends forældre var Estrid og høvdingen Ulf. Tilnavnet Estridsen fremhæver hans kongelige slægt på mors side. Hans morfar var Svend Tveskæg.',
       },
       {
         kind: 'pair',
         title: 'Bisper på vej',
+        context:
+          'En biskop leder kirken i et område, et bispedømme. På rejsen fra vest mod øst besøger du Viborg i Jylland, Odense på Fyn, Roskilde på Sjælland og til sidst Lund i Skåne.',
         prompt:
           'Nye bisper skal finde vej. Send dem til den rigtige landsdel. Lund lå dengang i det danske rige øst for Øresund.',
         pairs: [
@@ -242,7 +266,7 @@ export default [
     years: '1076–1080',
     hook: 'Præg en mønt, og vej dit eftermæle.',
     intro:
-      'Du vinder kongevalget efter din far Svend Estridsen. Din bror Knud må vente. Hvordan skal eftertiden huske dig, når din bror får helgenry?',
+      'Du vinder kongevalget efter din far Svend Estridsen. Din bror Knud må vente. Hvordan vil folk huske dig, når din bror en dag bliver hyldet som helgen?',
     legacy:
       'Tilnavnet Hén betyder en slibesten. Senere forfattere har tegnet et billede af en blød konge, men den slags domme siger også noget om forfatterne.',
     transition:
@@ -252,17 +276,21 @@ export default [
       {
         kind: 'seal',
         title: 'Sølv med afsender',
+        context:
+          'En møntmester stod for at lave penge på kongens vegne. Selv en lille sølvmønt, en penning, kunne nå ud til folk, der aldrig kom i nærheden af kongen selv.',
         prompt:
           'Der er ny konge i landet. Lad møntmesteren sætte dit navn på tre penninge, som folk kan bruge på markedet.',
         mark: 'Slå penning',
-        hint: 'Lad mærket svinge tilbage, hvis du misser det gyldne felt.',
+        hint: 'Lad mærket svinge tilbage, hvis du misser det orange felt.',
         fact: 'Mønter fra Haralds korte regeringstid har overlevet til i dag. På nogle kan man tyde både kongens og møntmesterens navn.',
       },
       {
         kind: 'sort',
         title: 'Spor efter en konge',
+        context:
+          'Harald regerede fra 1076 til 1080. I de år fik han brev fra paven og lod slå mønt. Ælnoth skrev i begyndelsen af 1100-tallet. Skolebogen er fra en tid med tog og telefoner.',
         prompt:
-          'Hvilke spor stammer fra din egen tid? Munken Ælnoth skrev først om din bror Knud flere årtier efter din død.',
+          'Sorter museets spor efter alder. Hvilke stammer fra dine egne år som konge, og hvilke kom først til efter din død?',
         bins: ['Fra din tid', 'Skrevet senere'],
         items: [
           ['Mønt slået i dit navn', 0],
@@ -271,7 +299,7 @@ export default [
           ['En skolebog fra 1900', 1],
         ],
         hint: 'Din mønt og pavens brev til dig blev til, mens du levede.',
-        fact: 'Pave Gregor 7. skrev til Harald. Munken Ælnoth ville senere hylde Knud som helgen. De to forfattere havde vidt forskellige grunde til at skrive.',
+        fact: 'Pave Gregor 7. skrev til Harald. Munken Ælnoth ville senere hylde Haralds bror Knud som helgen. De to forfattere havde vidt forskellige grunde til at skrive.',
       },
     ],
   },
@@ -283,7 +311,7 @@ export default [
     intro:
       'Efter din bror Haralds død får du kongemagten. Du vil styrke kirken, men langt fra alle er glade for de krav, du stiller til befolkningen.',
     legacy:
-      'I 1086 blev Knud dræbt i Sankt Albani Kirke i Odense under et oprør. I dag kan man se hans jordiske rester i krypten i Odense Domkirke.',
+      'I 1086 blev Knud dræbt i Sankt Albani Kirke i Odense under et oprør. Hans knogler ligger i dag i et skrin under koret i Odense Domkirke.',
     transition:
       'Din bror Oluf bliver den tredje af Svend Estridsens sønner på tronen. Da høsten svigter, spørger folk, om din død har bragt ulykke over landet.',
     relic: 'Gavebrevet til Lund',
@@ -291,6 +319,8 @@ export default [
       {
         kind: 'budget',
         title: 'En gave til Lund',
+        context:
+          'I et gavebrev stod der, hvem der skulle have hvad. En konge kunne give kirken retten til det korn, bønderne betalte for at dyrke jorden. Gårdenes navne og afgifter er opdigtet til spillet.',
         prompt:
           'Din skriver fører jord ind i et gavebrev. Vælg i spillets regnskab gårde, der tilsammen giver kirken 20 mål korn om året.',
         target: 20,
@@ -307,8 +337,10 @@ export default [
       {
         kind: 'order',
         title: 'Fra konge til helgen',
+        context:
+          'Knud fik kronen i 1080 og gav jord til kirken i Lund i 1085. I 1086 kostede et oprør i Odense ham livet. Siden arbejdede hans bror Erik for at få kirken til at anerkende ham som en hellig mand.',
         prompt:
-          'Læg sporene i tidsorden. Gaven kommer fem år efter kongevalget. Året efter gaven dræbes Knud, og helgenkåringen følger langt senere.',
+          'Hvordan blev en konge, der døde under et oprør, til en helgen? Læg de fire begivenheder i tidsorden.',
         items: ['Knud bliver konge', 'Gavebrev til Lund', 'Drab i Odense', 'Knud kåres til helgen'],
         hint: 'Begynd ved tronen, fortsæt til Lund og Odense, og slut med helgenkåringen.',
         fact: 'Omkring år 1100 anerkendte paven Knud som helgen. Hans grav blev et mål for pilgrimme, og kongeslægten fik sin egen helgen.',
@@ -331,6 +363,8 @@ export default [
       {
         kind: 'weigh',
         title: 'Brød og såsæd',
+        context:
+          'Såsæd er den del af høsten, bonden gemmer til at så på marken. Her kommer madkornet i store sække og såsæden i små. Hver gang én stor sæk fyldes, skal to små sættes til side.',
         prompt:
           'I spillets landsby rummer en stor sæk dobbelt så meget som en lille. Fordel 12 sække, så der er lige meget korn til mad og såning.',
         left: 'Mad · stor',
@@ -343,6 +377,8 @@ export default [
       {
         kind: 'sort',
         title: 'Hvem får skylden?',
+        context:
+          'Et aks er toppen af kornplanten, hvor kernerne sidder. En bonde kan se på aksene og tælle sækkene på loftet. Om Gud er vred, eller kongen bringer ulykke, er et spørgsmål om tro.',
         prompt:
           'Nogle mente, at sulten var Guds straf. Skil de tegn, man kan se i en landsby, fra folks forklaringer på dem.',
         bins: ['Kan ses', 'Fortolkning'],
@@ -373,6 +409,8 @@ export default [
       {
         kind: 'cipher',
         title: 'Et nyt ærkesæde',
+        context:
+          'En ærkebiskop leder flere biskopper. Byen, hvor han har sin domkirke, kaldes et ærkesæde. Nu får Norden sit eget i Lund, som ligger i det dengang danske Skåne.',
         prompt:
           'Find byen i Skåne, hvor din bror Knud gav jord til domkirken. Byens navn er også et dansk ord for en lille skov.',
         word: 'LUND',
@@ -382,11 +420,13 @@ export default [
       {
         kind: 'chain',
         title: 'Bodils lange rejse',
+        context:
+          'Kristne pilgrimme drog til Jerusalem, hvor Jesus ifølge Bibelen blev korsfæstet. Fra Danmark rejste Erik og Bodil til Konstantinopel, kejserens by. På øen Cypern døde Erik, og Bodil måtte videre uden ham.',
         prompt:
           'Følg dronning Bodils vej fra Danmark gennem kejserbyen Konstantinopel og via Cypern mod Jerusalem. Husk rejsemålene.',
         steps: ['Danmark', 'Konstantinopel', 'Cypern', 'Jerusalem'],
-        hint: 'Kejserbyen ligger før øen Cypern. Bodil fortsætter derfra til Jerusalem.',
-        fact: 'På en pilgrimsrejse opsøgte man hellige steder. Erik og Bodil nåede til Konstantinopel, der i dag hedder Istanbul, før de sejlede videre.',
+        hint: 'Konstantinopel kommer før Cypern. Bodil fortsætter derfra til Jerusalem.',
+        fact: 'Konstantinopel hedder i dag Istanbul. På Eriks og Bodils tid var byen hovedstad i det østromerske rige.',
       },
     ],
   },
@@ -406,6 +446,8 @@ export default [
       {
         kind: 'puzzle',
         title: 'Den femte bror',
+        context:
+          'Folk kunne vælge en voksen bror til den afdøde konge, selv om kongen efterlod sig børn. Da Erik Ejegod døde, gik tronen til hans bror Niels, mens sønnerne måtte vente.',
         prompt:
           'Saml dit portræt som den sidste af fem brødre på tronen. Tilsammen kommer I til at regere i næsten 60 år.',
         puzzleType: 'portrait',
@@ -415,8 +457,10 @@ export default [
       {
         kind: 'pair',
         title: 'Fætrenes strid',
+        context:
+          'Svend Estridsen var far til både dig og Erik Ejegod. Du fik Magnus, og Erik fik Knud Lavard. Din brors søn er din nevø. De to drenge havde samme farfar og var derfor fætre.',
         prompt:
-          'Din søn Magnus dræber din bror Eriks søn Knud Lavard. Genskab slægtstavlen set med dine øjne.',
+          'To fætre kan begge gøre krav på tronen efter dig. Genskab slægtstavlen, som den ser ud fra din plads på tronen.',
         pairs: [
           ['Magnus', 'Min søn'],
           ['Knud Lavard', 'Min nevø'],
@@ -444,6 +488,8 @@ export default [
       {
         kind: 'order',
         title: 'Et rige i oprør',
+        context:
+          'I 1131 blev Knud Lavard dræbt i Haraldsted Skov på Sjælland. Hans halvbror Erik rejste sig mod kong Niels. Tre år senere vandt Erik ved Fodevig i Skåne. Niels flygtede og døde kort efter.',
         prompt:
           'Sæt begivenhederne i rækkefølge. Et drab sætter oprøret i gang. Først efter sejren ved Fodevig får du magten i hele riget.',
         items: [
@@ -458,10 +504,12 @@ export default [
       {
         kind: 'cipher',
         title: 'Mødested under åben himmel',
+        context:
+          'For at indkalde til et landsting kunne man sende en budstikke fra gård til gård. Den lille træstav bar besked om mødet. Det sidste led i ordet landsting betyder forsamling.',
         prompt:
-          'Her mødes frie mænd om retssager og kongevalg. Find det gamle ord, der også gemmer sig til sidst i Folketing.',
+          'Her mødes frie mænd om retssager og kongevalg. Find det gamle ord på fire bogstaver, der også indgår i navnet Folketinget.',
         word: 'TING',
-        hint: 'Tag de fire sidste bogstaver i Folketing.',
+        hint: 'Tag de fire bogstaver mellem »Folke« og »et« i Folketinget.',
         fact: 'På tinget skulle kongen møde folk ansigt til ansigt. Netop ved en sådan forsamling blev Erik dræbt i 1137.',
       },
     ],
@@ -482,17 +530,21 @@ export default [
       {
         kind: 'seal',
         title: 'Klokken i Odense',
+        context:
+          'Munkene i Odense fulgte Benedikts klosterregel. De kaldte hinanden brødre, og når klokken lød, skulle selv en tidligere konge afbryde sit arbejde og møde til fælles bøn.',
         prompt:
           'Du er trådt ind i Sankt Knuds Kloster. Ring tre klare slag, så brødrene ved, at det er tid til bøn.',
         mark: 'Ring til bøn',
-        hint: 'Rytmen hjælper. Ram guldfeltet, hver gang mærket passerer.',
+        hint: 'Rytmen hjælper. Ram det orange felt, hver gang mærket passerer.',
         fact: 'I 1146 gav Erik afkald på kongemagten og blev munk i Odense. I klostret delte faste bedetider dagen og natten op.',
       },
       {
         kind: 'pick',
         title: 'To bud ved porten',
+        context:
+          'På et landsting kunne én landsdel hylde en ny konge uden at vente på de andre. I 1146 holdt sjællænderne på Erik Emunes søn Svend. I Jylland foretrak man kong Niels’ barnebarn Knud.',
         prompt:
-          'Sjælland har valgt Svend, Jylland har valgt Knud. Hvad kan du med sikkerhed skrive i klostrets årbog om valget?',
+          'Et bud fra Sjælland hylder Svend, et andet fra Jylland hylder Knud. Hvad kan du med sikkerhed skrive i klostrets årbog om kongevalget?',
         options: [
           'Hele riget har valgt Svend',
           'De to landsdele støtter hver sin konge',

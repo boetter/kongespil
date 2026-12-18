@@ -85,14 +85,15 @@ function Runes({ task: t, win, miss, help }) {
   const [idx, set] = useState(0),
     [tiles] = useState(() => shuffled([...new Set(t.steps)]))
   const choose = (c) => {
-    if (c !== t.steps[idx]) return miss('Se på tegnet i guldrammen, og find det samme tegn nedenfor.')
+    if (c !== t.steps[idx])
+      return miss('Se på tegnet i den orange ramme, og find det samme tegn nedenfor.')
     if (idx === t.steps.length - 1) return win()
     play('stamp')
     set(idx + 1)
   }
   return (
     <div className="runes">
-      <div className="engraving">
+      <div className="engraving" aria-label="Danmark skrevet med runer, tegn for tegn TANMARK">
         {t.steps.map((c, i) => (
           <div key={i} className={i === idx ? 'marked' : i < idx ? 'carved' : ''}>
             {c}
@@ -547,7 +548,7 @@ function Seal({ task: t, help, win, miss }) {
   }, [help, still, n])
   function attempt() {
     if (Math.abs(frac.current - middle) > width / 2)
-      return miss('Ram guldfeltet. Vælg roligt spil, hvis du vil flytte mærket selv.')
+      return miss('Ram det orange felt. Vælg roligt spil, hvis du vil flytte mærket selv.')
     if (n === 2) return win()
     play('stamp')
     set(n + 1)
@@ -556,7 +557,9 @@ function Seal({ task: t, help, win, miss }) {
   return (
     <div className="sealGame">
       <small>
-        {still ? 'Flyt skyderen til guldfeltet, og tryk.' : 'Tryk, når mærket er i guldfeltet.'}
+        {still
+          ? 'Flyt skyderen til det orange felt, og tryk.'
+          : 'Tryk, når mærket er i det orange felt.'}
       </small>
       <div className="stamps">
         {numbers(3).map((i) => (

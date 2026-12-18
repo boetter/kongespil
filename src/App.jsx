@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import Home from './Home'
-import { Challenge, Fact, Succession } from './Scenes'
+import { Challenge, Fact, Succession, taskFor } from './Scenes'
 import Panels from './Panels'
 import { read, key, frontier, calculate, makeRun, complete, badges } from './progress'
 import { getRuler } from './content'
@@ -122,6 +122,7 @@ export default function App() {
           onWin={win}
           onMiss={miss}
           onHelp={hint}
+          dictionary={() => open('dictionary')}
         />
       )}
       {screen === 'fact' && <Fact r={r} result={result} proceed={proceed} />}
@@ -138,6 +139,13 @@ export default function App() {
       {panel && (
         <Panels
           panel={panel}
+          near={
+            screen === 'play'
+              ? [r.intro, r.legacy, taskFor(p.run)]
+              : screen === 'fact'
+                ? [r.legacy, taskFor(result)]
+                : [r.intro, r.legacy, r.transition]
+          }
           p={p}
           open={open}
           close={() => open(null)}

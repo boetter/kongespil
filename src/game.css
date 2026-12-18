@@ -1,42 +1,28 @@
 .playScreen,
 .story,
 .panel {
-  min-height: 100vh;
+  min-height: 100svh;
   min-height: 100dvh;
   padding-top: calc(var(--head) + env(safe-area-inset-top));
   position: relative;
   isolation: isolate;
-  text-align: center;
   overflow-x: clip;
-  background: #061523 url('/art/phone3.webp') center / 100% 100% no-repeat;
+  background: var(--ink);
 }
 .playScreen {
   display: grid;
-  grid-template-columns: 45% 55%;
+  grid-template-columns: 46% 54%;
   align-items: center;
-  background: radial-gradient(ellipse at 68% 30%, #152c3e, #051321 65%);
-}
-.playScreen:before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(90deg, transparent 30%, #061422b0 75%),
-    var(--land) center/cover;
-  opacity: 0.13;
 }
 .chapter {
   position: absolute;
   inset: 0 auto 0 0;
-  width: 54%;
+  width: 49%;
   z-index: -1;
   isolation: isolate;
   display: flex;
   align-items: end;
-  justify-content: center;
-  padding: 0 10% clamp(40px, 10vh, 120px) 4%;
-  text-align: left;
+  padding: calc(var(--head) + 32px) 7% 7svh var(--edge);
 }
 .chapter .scene,
 .sceneKing {
@@ -46,69 +32,54 @@
   height: 100%;
   object-fit: cover;
   z-index: -1;
+  object-position: center 25%;
   mask-image:
-    linear-gradient(90deg, #000 58%, transparent),
-    linear-gradient(transparent, #000 18%, #000 38%, transparent 99%);
+    linear-gradient(90deg, black 76%, transparent),
+    linear-gradient(black 42%, #0004 79%, transparent 99%);
   mask-composite: intersect;
 }
 .chapter .sceneKing {
-  width: 90%;
-  height: 80%;
   object-position: center top;
-  mask-image:
-    linear-gradient(90deg, #000 64%, transparent),
-    linear-gradient(transparent, #000 16%, #000 51%, transparent);
-  mask-composite: intersect;
-}
-.jelling .scene {
-  object-position: center 21%;
+  height: 82%;
+  mask-image: linear-gradient(90deg, #000 64%, transparent), linear-gradient(#000 50%, transparent 99%);
 }
 .setting {
-  max-width: 570px;
-  text-shadow: 0 2px 6px #000;
+  max-width: 620px;
+  text-shadow: 0 2px 6px #000b;
 }
 .setting .kicker {
-  font-size: clamp(15px, 1.3vw, 24px);
+  font-size: clamp(12px, 1vw, 19px);
 }
 .setting h2 {
-  font-size: clamp(38px, 4vw, 82px);
+  font-size: clamp(36px, 4vw, 82px);
   margin: 12px 0;
 }
 .setting p {
-  font-size: clamp(18px, 1.48vw, 25px);
+  font-size: clamp(17px, 1.35vw, 25px);
   text-wrap: pretty;
-  line-height: 1.38;
-  color: #fcf8f2;
+  line-height: 1.41;
 }
 .board {
-  width: min(90%, 540px);
+  width: min(82%, 540px);
   margin: 0 auto;
   grid-column: 2;
-  padding: 1.3vh 0 max(env(safe-area-inset-bottom), 4.4vh);
-  text-shadow: 0 1px 5px #06111b;
+  padding: 1.3svh 0 max(env(safe-area-inset-bottom), 5svh);
 }
 .board .kicker,
 .story .kicker,
 .panel .kicker {
-  justify-content: center;
-  margin: 0 auto;
-  font-size: clamp(16px, 1.3vw, 22px);
+  font-size: clamp(13px, 1.07vw, 19px);
 }
 .board .kicker {
-  font: 600 clamp(18px, 1.6vw, 25px)/1.2 var(--serif);
-  font-variant-numeric: lining-nums;
-  text-transform: none;
-  letter-spacing: 0.04em;
-}
-.board .kicker:after {
-  margin: 0;
+  letter-spacing: 0.135em;
 }
 .board h1,
 .story h1,
 .panel h1 {
-  font-size: clamp(38px, 4vw, 65px);
-  margin: 0.14em auto;
-  letter-spacing: -0.03em;
+  font-size: clamp(34px, 3.2vw, 55px);
+  margin: 0.21em 0;
+  letter-spacing: -0.033em;
+  font-weight: 820;
 }
 .board .prompt,
 .story p,
@@ -116,59 +87,134 @@
   text-wrap: pretty;
 }
 .board p.prompt {
-  font-size: clamp(18px, 1.4vw, 22px);
-  line-height: 1.28;
-  margin: 17px auto 10px;
-  max-width: 490px;
+  font-size: clamp(17px, 1.35vw, 22px);
+  line-height: 1.3;
+  margin: 10px 0 14px;
 }
-.stageArt {
+.context,
+.message p.error,
+#help,
+.review {
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: #ffffff0e;
+  padding: 12px 14px;
+  margin: 12px 0;
+  font-size: 16px;
+  line-height: 1.35;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+summary {
+  list-style: none;
   display: flex;
-  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  min-height: 24px;
+  font-weight: 650;
 }
-.stageArt img,
-.prize img,
-.relic {
-  mask-image: radial-gradient(ellipse closest-side, #000 60%, #0009 82%, transparent 101%);
-  mix-blend-mode: lighten;
-}
-.stageArt img {
-  height: clamp(98px, 16vh, 185px);
-  width: auto;
-}
-.prologue {
+summary::-webkit-details-marker {
   display: none;
 }
-.message p {
-  background: #0b1c29ed;
-  border-left: 2px solid currentColor;
-  font-size: 16px;
-  line-height: 1.25;
-  color: #ffe4a3;
-  padding: 9px 10px;
-  margin: 6px auto;
-  max-width: 470px;
+summary > svg:last-child {
+  margin-left: auto;
 }
-.message .error {
-  color: #ffb19a;
-  border-color: #e66a52;
+details[open] > summary > svg:last-child {
+  transform: rotate(180deg);
+}
+.context > summary {
+  font-size: 18px;
+  font-weight: 680;
+  gap: 0.72em;
+  letter-spacing: -0.015em;
+}
+.context > summary > svg:first-child {
+  width: 1.43em;
+  height: auto;
+  color: var(--accent);
+  stroke-width: 1.85;
+}
+.context > summary > .expand {
+  width: 1em;
+  color: var(--muted);
+}
+.context:not([open]) {
+  padding-block: 9px;
+}
+.contextBody {
+  padding-left: 2.4em;
+  margin-top: 5px;
+  color: #eff0f0;
+}
+.contextBody p {
+  margin: 0;
+}
+.references,
+.helpActions {
+  display: flex;
+  align-items: baseline;
+  gap: 8px 18px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.references button,
+.miniBio summary,
+.helpActions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  font-size: 15px;
+  color: #ff906c;
+  font-weight: 610;
+}
+.references button svg,
+.helpActions svg {
+  width: 18px;
+}
+.miniBio p {
+  margin: 0.5em 0;
+}
+#help strong {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+#hint {
+  margin: 0.6em 0;
+  color: #ffb198;
+}
+#help .helpActions {
+  justify-content: space-between;
+}
+#help button:last-child {
+  border: 1px solid var(--line);
+  padding: 3px 10px;
+  border-radius: 8px;
+  color: var(--text);
+}
+.message p.error {
+  color: #ffb49d;
+  border-color: #ff713861;
 }
 .game {
   width: 100%;
-  max-width: 460px;
   margin: 0 auto;
+  text-align: center;
 }
 .game small,
 .panel small {
   font-size: 16px;
-  color: #edce9a;
-  line-height: 1.24;
+  color: var(--muted);
+  line-height: 1.28;
   display: block;
 }
 .game .primary,
 .story .primary,
 .panel .primary {
   margin: 19px auto 4px;
-  min-height: 59px;
+  min-height: 56px;
 }
 .game .primary {
   margin-top: 13px;
@@ -183,14 +229,14 @@
 .ends,
 .stamps,
 .won,
-.flourish,
 .passing,
 .purse,
 .bonusLink,
 .account,
 .weight,
 .scale,
-.prologue summary {
+.summaryScore,
+.badgeWon {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -198,53 +244,57 @@
 .helper,
 .bonusLink {
   min-height: 44px;
-  font: 600 19px/1.2 var(--serif);
-  gap: 8px;
-  margin: 6px auto;
-  color: var(--cream);
+  font: 510 17px/1.2 var(--sans);
+  gap: 0.5em;
+  margin: 8px auto;
+  color: var(--text);
 }
 .helper svg,
-.bonusLink img {
-  color: var(--gold);
-  width: 26px;
-  height: 26px;
+.bonusLink svg {
+  width: 1.35em;
+  height: auto;
+  stroke-width: 1.7;
 }
 .helpers {
-  gap: clamp(22px, 6vw, 50px);
+  gap: clamp(22px, 6vw, 60px);
 }
 .helpers .helper {
-  margin: 5px 0;
+  margin: 6px 0;
 }
 .slots,
 .letters {
   gap: 1.8%;
-  margin: 1.3rem auto;
-}
-.slots {
-  width: 93%;
+  margin: 1rem auto;
 }
 .slots button,
 .tile {
   aspect-ratio: 1;
   width: min(17%, calc((100% - (var(--n) - 1) * 1.8%) / var(--n)));
-  background: #041523a8;
-  border: 1.65px solid #ffc755;
-  border-radius: 10%;
-  font: 700 clamp(24px, 3.8vw, 42px)/1 var(--serif);
-  box-shadow: 0 2px 6px #0006;
+  background: #14191c;
+  border: 1px solid #ffffff3a;
+  border-radius: 11%;
+  font-weight: 650;
+  font-size: clamp(22px, min(3.2vw, 5.4svh), 40px);
+  line-height: 1;
+  box-shadow: 0 2px 6px #0002;
 }
 .slots button:disabled {
   opacity: 1;
 }
+.slots button:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
 .tile {
-  border: 0;
   width: 18.55%;
   height: auto;
-  font-size: clamp(32px, 3.75vw, 55px);
-  background: url('/art/tile.webp') center/100% 100% no-repeat;
-  box-shadow: 0 3px 4px #000c;
-  color: var(--gold);
-  text-shadow: 0 2px 3px #000;
+  font-weight: 730;
+  font-size: clamp(28px, min(3.25vw, 6svh), 44px);
+  background: linear-gradient(160deg, #333c41, #1a1e20);
+  box-shadow:
+    inset 0 1px 0 #ffffff17,
+    0 4px 6px #0003;
+  border: 1px solid #ffffff11;
 }
 .tile:disabled {
   opacity: 0.23;
@@ -252,53 +302,56 @@
 .letters.many {
   flex-wrap: wrap;
   row-gap: 7px;
-  max-width: 370px;
+  max-width: 390px;
 }
 .marked,
 .game .marked:disabled,
-.game .choice.marked {
-  border-color: var(--gold);
-  box-shadow:
-    0 0 12px #ec962688,
-    inset 0 0 13px #faab4180;
-  outline: 2px solid #ffcf65;
-  outline-offset: 1px;
-  color: #ffdc89;
+.game .choice.marked,
+.engraving .marked {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+  color: #fff4ec;
+  background-color: #503226;
   opacity: 1;
 }
 .engraving {
-  gap: 5px;
-  margin: 25px auto;
-  max-width: 385px;
+  gap: 1.6%;
+  margin: 1.15rem auto 1.4rem;
 }
 .engraving div,
 .runes .tile {
   font:
-    400 32px/1.27 'Noto Sans Runic',
+    400 36px/1.16 'Noto Sans Runic',
     sans-serif;
 }
 .engraving div {
   flex: 1;
-  color: #9da597;
-  background: #07121d;
-  border-radius: 6px;
-  padding: 0.18em 0;
-  box-shadow: inset 0 2px 8px #0009;
+  background: linear-gradient(135deg, #272b2c, #191d1f);
+  color: #e0e4e6;
+  border-radius: 8px;
+  padding: 0.13em 0;
+  border: 1px solid #ffffff21;
 }
 .engraving small {
-  font: 600 15px var(--sans);
+  font: 480 17px var(--sans);
   color: inherit;
 }
 .engraving .carved {
-  background: #785021;
-  color: var(--cream);
+  background: #ff683b;
+  color: #160f0c;
 }
 .runes .letters {
-  max-width: 270px;
-  gap: 12px;
+  max-width: 89%;
+  gap: clamp(9px, 1.7svh, 19px) 5%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
 }
 .runes .tile {
-  width: 26%;
+  width: 100%;
+  aspect-ratio: auto;
+  height: clamp(55px, 8.65svh, 95px);
+  font-size: clamp(30px, 5svh, 52px);
+  border-radius: 14px;
 }
 .rings {
   margin: 16px auto 4px;
@@ -309,7 +362,7 @@
   border-radius: 50%;
   background: url('/art/borg.webp') center/cover;
   box-shadow:
-    0 0 0 2px #ad814a,
+    0 0 0 2px #ffffff65,
     0 6px 21px #0007;
 }
 .rings button {
@@ -317,7 +370,7 @@
   aspect-ratio: 1;
   border-radius: 50%;
   box-shadow:
-    0 0 0 1.7px #ffdf97,
+    0 0 0 1.7px #ffb398,
     0 0 10px 4px #0009;
   width: 73%;
   background: inherit;
@@ -344,8 +397,8 @@
 .choice,
 .paper,
 .weight {
-  background: linear-gradient(110deg, #183144, #102532);
-  border: 1px solid #aa874d;
+  background: linear-gradient(110deg, #252d31, #161b1f);
+  border: 1px solid var(--line);
   border-radius: 8px;
   min-height: 50px;
   padding: 10px 14px;
@@ -356,12 +409,12 @@
   text-align: left;
   overflow-wrap: anywhere;
   box-shadow: 0 2px 7px #0004;
-  color: var(--cream);
+  color: var(--text);
 }
 .choice b,
 .weight b,
 .goods strong {
-  color: var(--gold);
+  color: var(--accent);
 }
 .choice b {
   display: grid;
@@ -369,19 +422,19 @@
   min-width: 24px;
   height: 24px;
   border-radius: 50%;
-  border: 1px solid #cfac6b;
+  border: 1px solid #ffffff45;
   font-size: 16px;
 }
 .choice[aria-pressed='true'],
 .choice.done {
-  border-color: #f5ca75;
-  background: linear-gradient(115deg, #744722, #352410);
-  color: #fff4d9;
+  border-color: var(--accent);
+  background: linear-gradient(115deg, #683521, #35211c);
+  color: #ffffff;
 }
 .choice[aria-pressed='true'] b {
-  background: #ffd878;
-  border-color: #ffd878;
-  color: #221916;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0e0e0e;
 }
 .pair,
 .chain,
@@ -411,7 +464,8 @@
   min-height: 74px;
 }
 .game .chain .marked:disabled {
-  background: #774c20;
+  background: var(--accent);
+  color: var(--ink);
 }
 .paper {
   margin: 22px auto 18px;
@@ -420,22 +474,22 @@
   text-align: center;
   width: min(78%, 300px);
   padding: 17px 18px 30px;
-  background: linear-gradient(120deg, #ffdf9f, #fcecc7 50%, #eac88b);
-  border: 3px double #956029;
+  background: linear-gradient(120deg, #eef2f4, #ffffff 50%, #d6e0e5);
+  border: 1px solid #fff;
   box-shadow:
-    0 2px 0 #f3d9a8,
-    0 5px 0 #886945,
+    0 2px 0 #c3d2db,
+    0 5px 0 #687682,
     0 9px 19px #0007;
   min-height: 125px;
-  font: 700 25px/1.07 var(--serif);
-  color: #25190b;
+  font: 700 25px/1.07 var(--sans);
+  color: var(--ink);
   text-shadow: none;
   touch-action: pan-y;
   user-select: none;
   cursor: grab;
 }
 .paper small {
-  color: #6e502e;
+  color: #586066;
 }
 .two {
   gap: 15px;
@@ -454,16 +508,16 @@
 }
 .number output,
 .account strong {
-  font: 700 42px/1.1 var(--serif);
+  font: 700 42px/1.1 var(--sans);
   font-variant-numeric: lining-nums;
-  color: var(--gold);
+  color: var(--accent);
   min-width: 150px;
 }
 .ends,
 .account {
   justify-content: space-between;
   font-size: 17px;
-  color: var(--gold);
+  color: var(--accent);
 }
 .account {
   margin-top: 20px;
@@ -480,14 +534,14 @@ input[type='range'] {
   width: 100%;
   min-width: 0;
   margin: 0;
-  accent-color: var(--gold);
+  accent-color: var(--accent);
   height: 40px;
   cursor: ew-resize;
 }
 .scale {
   width: 100px;
   margin: 12px auto;
-  color: #deb36e;
+  color: var(--accent);
   position: relative;
 }
 .scale svg {
@@ -499,7 +553,7 @@ input[type='range'] {
   bottom: 1px;
   width: 175%;
   height: 3px;
-  background: var(--gold);
+  background: var(--accent);
   transition: transform 0.2s;
 }
 .weight {
@@ -521,8 +575,8 @@ input[type='range'] {
 .track {
   position: relative;
   height: 25px;
-  border: 1px solid #c69b57;
-  background: #00111c;
+  border: 1px solid #ffffff4d;
+  background: #262e32;
   box-shadow: 0 2px 6px #0004;
   border-radius: 14px;
   margin: 6px 14px 30px;
@@ -535,7 +589,8 @@ input[type='range'] {
   height: 100%;
 }
 .track span {
-  background: linear-gradient(90deg, #a96122, #ffdf76, #a96122);
+  background: var(--accent);
+  border-radius: 4px;
 }
 .track i {
   width: 6px;
@@ -551,8 +606,8 @@ input[type='range'] {
 .track input {
   width: 100%;
   left: 0;
-  opacity: 0.86;
-  accent-color: #e15138;
+  opacity: 0.93;
+  accent-color: white;
 }
 .mosaic {
   display: grid;
@@ -570,7 +625,7 @@ input[type='range'] {
 }
 .mosaic button[aria-pressed='true'],
 .mosaic button.fit {
-  box-shadow: inset 0 0 0 3px var(--gold);
+  box-shadow: inset 0 0 0 3px var(--accent);
 }
 .mosaic button.fit {
   box-shadow: inset 0 0 0 3px #78e3bb;
@@ -578,523 +633,419 @@ input[type='range'] {
 .mosaic button:disabled {
   opacity: 1;
 }
-.story,
-.panel {
+
+.track input[type='range'] {
+  appearance: none;
+  background: none;
+  height: 44px;
+  top: -10px;
+}
+.track input::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 37px;
+  border-radius: 6px;
+  background: white;
+  box-shadow: 0 2px 6px #0008;
+}
+.track input::-moz-range-thumb {
+  width: 12px;
+  height: 37px;
+  border: 0;
+  border-radius: 6px;
+  background: white;
+  box-shadow: 0 2px 6px #0008;
+}
+.track input::-moz-range-track {
+  background: transparent;
+}
+.story {
   display: grid;
   place-items: center;
-  padding-bottom: max(7vh, env(safe-area-inset-bottom));
-  background-size: 100% 100%;
-}
-.story:before,
-.panel:before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(#04122133, #04122199 65%, transparent);
+  padding-bottom: max(7svh, env(safe-area-inset-bottom));
+  background:
+    linear-gradient(180deg, #0710143b, #04080ba8 63%, #060c0e42 85%, transparent),
+    url('/art/phone3.webp') center bottom/cover;
 }
 .storyContent {
-  width: min(88%, 570px);
+  width: min(88%, 510px);
   margin: auto;
+  padding-block: 2vh;
+  position: relative;
 }
 .storyContent h1 {
-  margin: 0.26em auto;
-  font-size: clamp(40px, 5vw, 69px);
+  margin: 0.22em 0;
+  letter-spacing: -0.033em;
+  font-size: clamp(39px, 4.2vw, 64px);
 }
 .story p {
-  font: 600 clamp(20px, 1.65vw, 26px)/1.28 var(--serif);
-  margin: 1em auto 1.35em;
-  text-shadow: 0 1px 5px #000;
+  font-size: clamp(17px, 1.45vw, 22px);
+  line-height: 1.35;
+  margin: 0.82em 0 1.24em;
+  text-shadow: 0 1px 5px #0007;
+}
+.prize img,
+.relic {
+  mask-image: radial-gradient(ellipse closest-side, #000 61%, #0009 82%, transparent 101%);
+  mix-blend-mode: lighten;
 }
 .prize {
-  width: min(27vh, 225px);
-  margin: 10px auto;
+  width: min(25svh, 220px);
+  margin: 8px auto 16px;
 }
-.won {
-  font-size: 18px;
-  color: var(--gold);
+.won,
+.badgeWon {
+  font-size: 16px;
+  justify-content: flex-start;
   gap: 7px;
-}
-.won .coins,
-.purse .coins {
-  font-size: 25px;
-  color: var(--gold);
+  color: var(--text);
+  font-weight: 550;
 }
 .won .coins {
-  margin-left: 10px;
+  margin-left: auto;
+  font-size: 21px;
+}
+.won > svg,
+.badgeWon > svg {
+  color: var(--accent);
+}
+.badgeWon {
+  border-radius: 8px;
+  background: #ffffff0e;
+  padding: 12px;
+  margin: 12px auto;
+}
+.more {
+  font-size: 16px;
+}
+.more p {
+  font-size: 1em;
+}
+.more summary {
+  color: #ff936f;
 }
 .passing {
-  gap: 16px;
-  margin: clamp(36px, 6vh, 70px) auto 24px;
-  --medal: min(34vw, 20vh, 170px);
+  gap: 3%;
+  margin: 1svh auto clamp(16px, 3.8svh, 42px);
+  --medal: min(39vw, 20svh, 222px);
+}
+.passing .portrait {
+  height: calc(var(--medal) * 1.28);
+  border-radius: 13px;
+  border-color: #ffffff30;
 }
 .passing > svg {
-  width: 42px;
-  height: 42px;
-  color: var(--gold);
-  stroke-width: 1.3;
+  width: 7.8%;
+  height: auto;
+  stroke-width: 1.6;
 }
-.succession p {
-  margin: 0.85em auto 1.6em;
+.summaryScore {
+  margin: 0 auto;
+  border-top: 1px solid #ffffff99;
+  padding-block: clamp(16px, 2.65svh, 31px);
+  font-size: clamp(21px, 2.9svh, 35px);
 }
-.purse {
-  width: fit-content;
-  margin: 19px auto;
-  padding: 9px 24px 12px;
-  border: 1.5px solid #dbaf60;
-  border-radius: 10px;
-  background: #041422;
-  box-shadow: 0 2px 8px #0006;
+.summaryScore .purse {
+  padding-left: 9%;
+  margin-left: 9%;
+  border-left: 1px solid #fff9;
 }
-.flourish {
-  margin: 14px auto 24px;
-  width: 86%;
-  gap: 6px;
+.summaryScore .coins {
+  font-size: 1.14em;
+  font-weight: 790;
+  gap: 0.32em;
 }
-.flourish:before,
-.flourish:after {
-  content: '';
-  height: 1px;
-  width: 49%;
-  background: linear-gradient(90deg, transparent, #ebbe67);
+.summaryScore .coins svg {
+  width: 1.07em;
 }
-.flourish:after {
-  transform: rotate(180deg);
+.finalScore {
+  font-size: 17px;
 }
-.flourish i {
-  border: 2px double var(--gold);
-  width: 10px;
-  height: 10px;
-  transform: rotate(45deg);
+.highscore {
+  margin-bottom: 16px;
+  text-align: center;
+  color: #c6d3d5;
+}
+.story .primary {
+  margin: 0;
+  font-size: clamp(20px, 2.55svh, 30px);
+  padding: 0.55em 0.85em;
+  min-height: clamp(50px, 7svh, 76px);
 }
 .bonusLink {
   margin: 16px auto;
-  background: #071523bd;
   padding: 10px 14px;
   border: 1px solid var(--line);
   border-radius: 8px;
+  background: #0a0c0dc9;
 }
-.story .primary {
-  width: min(100%, 377px);
-  min-height: 66px;
-  font-size: 29px;
+.factScreen .primary {
+  margin-top: 22px;
 }
-@media (min-aspect-ratio: 9/10) {
-  .story,
-  .panel {
-    background-image: linear-gradient(#061523aa, #061523ee 74%), url('/art/land1.webp');
-    background-size: cover;
-    background-position: center;
-  }
+@media (min-aspect-ratio: 9/10) and (max-height: 650px) {
   .storyContent {
-    padding: 10px 0;
+    width: min(91%, 980px);
+    padding-left: 41%;
   }
-  .game-fort .stageArt,
-  .game-puzzle .stageArt,
-  .game-bonus .stageArt {
-    display: none;
+  .passing,
+  .prize {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 40%;
+    margin: auto;
+    --medal: min(20vw, 30vh);
+    display: flex;
+    align-items: center;
+  }
+  .prize img {
+    width: min(36vw, 60vh);
+    margin: auto;
+  }
+  .storyContent h1 {
+    font-size: clamp(28px, 4.8vw, 42px);
+  }
+  .story p {
+    font-size: clamp(15px, 2vw, 17px);
+  }
+  .summaryScore {
+    font-size: 17px;
+    padding-block: 12px;
+  }
+  .story .primary {
+    min-height: 43px;
+    font-size: 17px;
+  }
+  .chapter {
+    padding-bottom: 4svh;
+  }
+  .setting h2 {
+    font-size: 32px;
+  }
+  .setting p {
+    font-size: 15px;
+  }
+  .intro h1 {
+    font-size: min(7vw, 10svh);
   }
 }
-@media (max-aspect-ratio: 9/10) {
+@media (max-aspect-ratio: 9/10), (max-width: 680px) {
   .playScreen {
     display: block;
-    background:
-      linear-gradient(#04162566, #051523 47%),
-      var(--land) center top / auto 58% no-repeat,
-      #051523;
     padding-bottom: env(safe-area-inset-bottom);
   }
-  .playScreen.jelling {
-    background: #071726 url('/art/phone2.webp') center top / 100% auto no-repeat;
+  .playScreen:before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: clamp(160px, 35svh, 450px);
+    background:
+      linear-gradient(#080c0f55, var(--ink)),
+      var(--land) center 45% / cover;
+    z-index: -1;
+    opacity: 0.63;
   }
   .chapter {
     display: none;
   }
   .board {
-    width: min(90vw, 540px);
-    padding-top: 1.6svh;
+    width: min(89.5%, 590px);
+    padding: 1.85svh 0 2svh;
+  }
+  .playScreen.jelling:before {
+    height: var(--stone);
+    opacity: 1;
+    background:
+      linear-gradient(#04080a50, transparent 35%, transparent 74%, var(--ink) 99%),
+      url('/art/phone2.webp') center 20% / cover;
+  }
+  .playScreen.jelling {
+    --stone: min(75vw, 33.75svh);
+    padding-top: calc(var(--stone) * 0.9 + env(safe-area-inset-top));
   }
   .board h1 {
-    font-size: clamp(34px, 10.8vw, 58px);
-    letter-spacing: -0.02em;
-    margin: 0.2em auto;
+    font-size: clamp(30px, min(9.2vw, 4.6svh), 54px);
   }
   .board .kicker {
-    font-size: clamp(16px, 4.7vw, 23px);
-  }
-  .board .kicker:before,
-  .board .kicker:after {
-    width: 2.1em;
-  }
-  .stoneSpace {
-    height: min(68vw, 34svh);
-  }
-  .playScreen.jelling .prompt {
-    font: 600 clamp(18px, 4.85vw, 24px)/1.18 var(--serif);
-    text-shadow:
-      0 2px 5px #000,
-      0 1px 10px #000;
+    font-size: clamp(12px, 3.35vw, 18px);
   }
   .board p.prompt {
-    font-size: 18px;
-    margin: 10px auto 13px;
+    font-size: clamp(16px, 4.42vw, 22px);
+    line-height: 1.22;
+    margin: 0.5em 0 0.76em;
   }
-  .stageArt img {
-    height: clamp(82px, 13svh, 148px);
-    filter: drop-shadow(0 3px 12px black);
+  .context {
+    font-size: clamp(15px, 3.67vw, 19px);
+    margin: 1.4svh 0;
+    padding: 0.65em 0.8em;
+    line-height: 1.29;
   }
-  .stageArt {
-    background: radial-gradient(closest-side, #0c1522 56%, transparent);
+  .context > summary {
+    font-size: 1.16em;
   }
-  .prologue {
-    display: block;
-    background: #061727cc;
-    font-size: 16px;
-    padding: 3px 9px;
-    border-radius: 7px;
-    margin: 0 auto;
-    max-width: 470px;
-    text-wrap: pretty;
+  .contextBody {
+    padding-left: 2.5em;
   }
-  .prologue summary {
-    cursor: pointer;
-    list-style-type: none;
-    gap: 8px;
-    font-size: 16px;
-    color: var(--gold);
-    min-height: 36px;
+  .engraving {
+    margin: 1.65svh auto 3svh;
   }
-  .prologue summary::-webkit-details-marker {
-    display: none;
+  .engraving div {
+    font-size: min(7vw, 3.55svh);
   }
-  .prologue p {
-    margin: 1px auto 7px;
-    line-height: 1.25;
+  .engraving small {
+    font-size: clamp(15px, min(4.4vw, 2.1svh), 22px);
   }
-  .prologue[open] summary svg:last-child {
-    transform: rotate(180deg);
+  .runes .tile {
+    font-size: min(10vw, 5.1svh);
   }
-  .game .primary,
-  .story .primary {
-    min-height: clamp(52px, 14vw, 73px);
-    width: 89%;
-    font-size: clamp(23px, 6.1vw, 30px);
-  }
-  .slots,
-  .letters {
-    margin: 5.85vw auto;
-  }
-  .tile {
-    font-size: 10vw;
-  }
-  .slots button {
-    font-size: 6.4vw;
-  }
-  .letters.many .tile {
-    font-size: 7vw;
-  }
-  .runes .letters .tile {
-    font-size: clamp(26px, 8vw, 38px);
+  .runes .letters {
+    margin-block: 0 1.4svh;
   }
   .helper {
-    font-size: clamp(17px, 4.7vw, 23px);
+    font-size: clamp(16px, 4.19vw, 22px);
   }
-  .helper svg {
-    width: 1.35em;
-    height: 1.35em;
+  .tile {
+    font-size: min(8.7vw, 5.3svh);
   }
-  .choice,
-  .weight {
-    font-size: 17px;
-    padding: 9px;
+  .slots button {
+    font-size: clamp(17px, calc(34vw / var(--n)), 34px);
   }
   .passing {
-    gap: 3vw;
-  }
-  .passing > svg {
-    width: 9vw;
-  }
-  .story p {
-    font-size: clamp(19px, 4.75vw, 25px);
+    --medal: min(38.85vw, 18.55svh, 216px);
   }
   .story .kicker {
-    font-size: clamp(15px, 4.25vw, 22px);
+    font-size: clamp(13px, 3.7vw, 19px);
   }
-  .story h1 {
-    font-size: clamp(38px, 11.8vw, 64px);
+  .storyContent h1 {
+    font-size: clamp(33px, 11.55vw, 63px);
   }
-  .story .stars img {
-    width: min(13.5vw, 66px);
+  .story p {
+    font-size: clamp(16px, 4.38vw, 22px);
   }
-  .succession .storyContent {
-    padding-bottom: 7vh;
+  .storyContent {
+    padding: 1.4svh 0 3.5svh;
+  }
+  .story .primary {
+    font-size: clamp(21px, 5.92vw, 30px);
+  }
+  .game .choice {
+    font-size: clamp(15px, 4.25vw, 19px);
+  }
+  .two,
+  .goods,
+  .pair,
+  .chain {
+    gap: 8px;
+  }
+  .weight,
+  .goods .choice,
+  .two .choice {
+    padding: 10px 7px;
+    gap: 6px;
+  }
+  .weight b {
+    font-size: clamp(14px, 4.35vw, 20px);
+  }
+  .game .account strong {
+    font-size: 26px;
+  }
+  .mosaic {
+    width: min(92%, 35svh, 385px);
+  }
+}
+@media (max-height: 905px) and (max-aspect-ratio: 9/10) {
+  .jelling.game-runes {
+    --stone: min(75vw, 30.5svh);
+  }
+  .game-runes .engraving {
+    margin-bottom: 2svh;
+  }
+  .game-runes .board {
+    padding-bottom: 1svh;
   }
 }
 @media (max-height: 740px) and (max-aspect-ratio: 9/10) {
   .playScreen.jelling {
-    background-size: 100% 105svh;
-  }
-  .stoneSpace {
-    height: 32svh;
-  }
-  .slots,
-  .letters {
-    margin: 3.1svh auto;
-  }
-  .story {
-    padding-bottom: 3vh;
-  }
-  .succession .storyContent {
-    padding-bottom: 2vh;
-  }
-  .passing {
-    --medal: 16vh;
-    margin: 4vh auto 2vh;
-  }
-  .flourish,
-  .purse,
-  .story p {
-    margin: 2vh auto;
-  }
-}
-@media (max-height: 600px) {
-  .game .stageArt,
-  .stageArt {
-    display: none;
-  }
-  .storyContent {
-    padding: 16px 0;
-  }
-}
-.setting .period {
-  color: var(--gold);
-  margin: 0 auto 13px;
-  font: 600 24px/1.1 var(--serif);
-  font-variant-numeric: lining-nums;
-}
-.story .more {
-  max-width: 460px;
-  margin: 0 auto;
-  background: #071729b5;
-  border-radius: 7px;
-}
-.more summary {
-  color: var(--gold);
-  cursor: pointer;
-  padding: 9px;
-  font-size: 17px;
-}
-.more p {
-  margin: 0;
-  padding: 4px 12px 14px;
-  font-size: 18px;
-}
-.story .highscore {
-  font-size: 15px;
-  margin-top: -8px;
-  color: var(--cream);
-}
-@keyframes gleam {
-  0% {
-    opacity: 0;
-    transform: translateY(7px) scale(0.8);
-  }
-  60% {
-    opacity: 1;
-    transform: translateY(0) scale(1.13);
-    filter: brightness(1.44);
-  }
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes found {
-  0% {
-    opacity: 0.3;
-    filter: brightness(2.2);
-    transform: scale(0.92);
-  }
-  100% {
-    opacity: 1;
-    filter: none;
-    transform: none;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .succession .stars img:not(.dim) {
-    animation: gleam 0.46s backwards;
-  }
-  .succession .stars img:nth-child(2) {
-    animation-delay: 0.11s;
-  }
-  .succession .stars img:nth-child(3) {
-    animation-delay: 0.22s;
-  }
-  .factScreen .prize {
-    animation: found 0.55s;
-  }
-  .slots button:not(:disabled),
-  .engraving .carved {
-    animation: found 0.18s;
-  }
-}
-@media (max-aspect-ratio: 9/10) {
-  .playScreen:not(.jelling) {
-    background:
-      linear-gradient(#041322be 0%, #05132084 27%, #051523 55%),
-      var(--land) center 0 / auto 55% no-repeat,
-      #051523;
-  }
-  .playScreen:not(.jelling) .board h1 {
-    font-size: clamp(31px, 9vw, 54px);
-    text-shadow: 0 2px 6px #000b;
-  }
-  .stageArt img {
-    height: clamp(72px, 12vh, 125px);
-    mix-blend-mode: normal;
-    mask-image: radial-gradient(closest-side, #000 45%, transparent 100%);
-  }
-  .game-fort .stageArt,
-  .game-puzzle .stageArt,
-  .game-bonus .stageArt {
-    display: none;
-  }
-  .game-fort .rings {
-    width: min(28vh, 70%, 280px);
-    margin-top: 11px;
-  }
-  .game-fort .game .primary {
-    margin-top: 4px;
-  }
-  .game-fort .board,
-  .game-puzzle .board,
-  .game-bonus .board,
-  .game-runes .board {
-    padding-bottom: 10px;
-  }
-  .game-fort .prologue,
-  .game-bonus .prologue,
-  .game-puzzle .prologue {
-    margin: 10px auto;
-  }
-  .game:not(:has(.cipher)) .helpers {
-    margin-top: 4px;
-  }
-  .game-runes .engraving {
-    margin: 17px auto;
-  }
-  .runes .letters {
-    margin: 2vh auto;
-    row-gap: 9px;
-  }
-  .game-runes .runes .tile {
-    width: min(16vw, 7.6svh);
-  }
-  .prologue {
-    background: #061724d6;
-  }
-  .board .prompt {
-    text-shadow: 0 1px 5px #020e1d;
-  }
-  .board .kicker {
-    line-height: 1.04;
-  }
-  .playScreen.jelling {
-    background-size: 100% min(218vw, 104svh);
-  }
-}
-@media (max-aspect-ratio: 9/10) and (max-height: 740px) {
-  .playScreen.jelling {
-    background-size: 100% 96svh;
+    --stone: 25svh;
   }
   .board {
     padding-top: 0.6svh;
-    padding-bottom: 10px;
   }
-  .board h1 {
-    font-size: clamp(30px, 8.5vw, 41px);
+  .contextBody {
+    padding-left: 0;
   }
-  .stoneSpace {
-    height: 29svh;
+  .context > summary {
+    font-size: 16px;
   }
-  .game-runes .stoneSpace {
-    height: 28svh;
+  .engraving {
+    margin: 1.6svh auto 2svh;
   }
-  .game-runes .engraving div {
-    font-size: 25px;
+  .engraving div {
+    font-size: 24px;
+  }
+  .runes .letters {
+    margin-bottom: 1svh;
+  }
+  .storyContent h1 {
+    font-size: 9.6vw;
+  }
+  .summaryScore {
+    padding-block: 14px;
   }
   .slots,
   .letters {
-    margin: 2.1svh auto;
+    margin-block: 0.75rem;
   }
-  .letters .tile {
-    width: min(18.5%, 8svh);
-    font-size: min(9vw, 5.25svh);
+  .helper,
+  .helpers .helper {
+    margin-block: 2px;
   }
-  .game .primary {
-    min-height: 48px;
-    margin-top: 8px;
+  .story .primary {
+    font-size: 19px;
   }
-  .playScreen.jelling .prompt {
-    font-size: 17px;
+  .story p {
+    margin-block: 0.65em;
   }
-  .stageArt img {
-    height: 68px;
+}
+@media (max-width: 365px) {
+  .game-runes .context {
+    padding-block: 0.45em;
   }
-  .board p.prompt {
-    font-size: 17px;
-    margin: 8px auto;
+  .game-runes .board p.prompt {
+    margin-block: 0.45em;
   }
-  .game-fort .prologue,
-  .game-puzzle .prologue {
+  .game-runes .engraving {
+    margin: 1.1svh auto 1.4svh;
+  }
+  .game-runes .runes .tile {
+    height: 49px;
+  }
+  .game .account,
+  .game small {
+    font-size: 14px;
+  }
+  .helpers {
+    gap: 14px;
+  }
+  .helper {
     font-size: 15px;
   }
-  .game-fort .rings {
-    width: 26.5svh;
+  .game .choice,
+  .weight {
+    font-size: 14px;
+    padding: 8px;
   }
-  .game-fort .helper,
-  .game-runes .helper {
-    margin: 0;
+  .game .goods .choice {
+    font-size: 13px;
   }
-}
-@media (max-aspect-ratio: 9/10) and (min-aspect-ratio: 67/100) {
-  .playScreen.jelling {
-    background-size: 100% 115svh;
+  .number output {
+    font-size: 32px;
+    min-width: 110px;
   }
-}
-.playScreen.jelling:before {
-  display: none;
-}
-@media (max-aspect-ratio: 9/10) {
-  .playScreen:not(.jelling):before {
-    background: linear-gradient(transparent 8%, #061424ac 27%, transparent 54%);
-    opacity: 0.85;
+  .context {
+    font-size: 14px;
   }
-  .game-fort .prologue {
-    backdrop-filter: blur(4px);
+  .number,
+  .two {
+    gap: 6px;
   }
-  .game-bonus .board .prompt {
-    background: #041623bf;
-    border-radius: 8px;
-    padding: 9px;
-  }
-}
-.badgeWon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  color: var(--gold);
-  margin: 14px auto;
-  font: 700 21px/1.1 var(--serif);
-  text-shadow: 0 2px 6px #000;
-}
-.badgeWon img {
-  width: 30px;
-}
-.finalScore {
-  font: 700 clamp(20px, 4vw, 27px)/1.1 var(--serif);
-  color: var(--gold);
-  font-variant-numeric: lining-nums;
 }

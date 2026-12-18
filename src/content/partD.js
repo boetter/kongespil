@@ -15,6 +15,8 @@ export default [
       {
         kind: 'dial',
         title: 'De forsvundne datoer',
+        context:
+          'En almanak er en trykt kalender. Den gamle kalender regnede med lidt for lange år. For at få datoerne på plads måtte trykkeren stryge resten af februar fra den 19. til og med skuddagen den 29.',
         prompt:
           'Efter 18. februar 1700 er det pludselig 1. marts. Den gamle februar havde 29 dage. Hvor mange datoer skal ud af almanakken?',
         min: 1,
@@ -28,8 +30,10 @@ export default [
       {
         kind: 'seal',
         title: 'Sten over skoleporten',
+        context:
+          'På kongens skoler lærte børnene at læse for at forstå den kristne tro. Over skolens dør sad en sandstenstavle med kongens mærke og et vers om hans ønske for børnene.',
         prompt:
-          'På kronens jord bygges skoler til landsbyernes børn. Ram guldfeltet, så stenhuggeren får din indskrift på plads over døren.',
+          'På kronens jord bygges skoler til landsbyernes børn. Ram det orange felt, så stenhuggeren får din indskrift på plads over døren.',
         mark: 'Hug i sten',
         hint: 'Se på markørens rytme, og tryk, lige når den glider ind på guldet.',
         fact: 'Fra 1721 lod Frederik 4. opføre omkring 240 rytterskoler på krongodset. Navnet kom af distrikterne, der skulle forsørge hærens rytteri.',
@@ -52,8 +56,10 @@ export default [
       {
         kind: 'cipher',
         title: 'Bundet til godset',
+        context:
+          'På et gods hørte mange gårde under én ejer. Stavn er et gammelt ord for hjemsted. I navnet på ordningen står der et lille s mellem det ord og det bånd, der binder karlen til stedet.',
         prompt:
-          'En ung bondekarl vil flytte fra fødegodset i 1733. Godsejeren kan sige nej. Hvilket bånd holder karlen fast på hans hjemstavn?',
+          'I 1733 vil en bondekarl flytte fra det gods, hvor han er født. Hvad hedder den ordning, der kræver godsejerens tilladelse?',
         word: 'STAVNSBÅND',
         hint: 'Tag STAVN fra hjemstavn, tilføj et S, og slut med BÅND.',
         fact: 'Stavnsbåndet bandt i første omgang mænd af bondestanden fra 14 til 36 år til deres fødegods. Aldersgrænserne blev senere udvidet.',
@@ -61,11 +67,13 @@ export default [
       {
         kind: 'chain',
         title: 'På kirkebænken',
+        context:
+          'Degnen var præstens hjælper. Han lærte børnene bogstaverne, så de kunne læse om den kristne tro i en lille bog, katekismen. Før konfirmationen skulle de svare på spørgsmål fra præsten.',
         prompt:
           'En dreng øver sig til konfirmationen. Husk hans vej fra læsebogen til pladsen foran præsten, og gentag den.',
         steps: ['Kend bogstaver', 'Læs katekismus', 'Svar præsten', 'Bliv konfirmeret'],
         hint: 'Først bogstaver og bog. Så står drengen foran præsten.',
-        fact: 'Konfirmation blev obligatorisk i 1736. Børn skulle lære kristendom, og i 1739 kom en forordning om skoler på landet.',
+        fact: 'I 1736 gjorde Christian 6. konfirmationen til en pligt. Tre år senere gav kongen ordre til at oprette skoler på landet, så flere kunne lære at læse.',
       },
     ],
   },
@@ -85,6 +93,8 @@ export default [
       {
         kind: 'budget',
         title: 'Sten til slotspladsen',
+        context:
+          'Et palæ er et stort, fornemt byhus. På Amalienborg skulle husene ligge om en ottekantet plads. I regnestykket kan hver by kun levere én gang, og alle læs fra byen skal med.',
         prompt:
           'Fire adelige familier vil bygge hver sit palæ på Amalienborg. I spillet skal hver bruge seks læs sten. Vælg de rette leverancer.',
         target: 24,
@@ -101,6 +111,8 @@ export default [
       {
         kind: 'pair',
         title: 'Gæster i hovedstaden',
+        context:
+          'På Kongens Nytorv kunne man lære at male på Kunstakademiet eller spille komedie på teatret. Lidt længere mod nord lå Frederiks Hospital, hvor fattige kunne få gratis behandling.',
         prompt:
           'Det københavnske kulturliv blomstrer. Hjælp hver gæst hen til den rigtige bygning eller institution.',
         pairs: [
@@ -109,7 +121,7 @@ export default [
           ['En patient uden penge', 'Frederiks Hospital'],
         ],
         hint: 'Maleren skal undervises, skuespilleren skal på scenen, og patienten skal have pleje.',
-        fact: 'I 1748 åbnede teatret på Kongens Nytorv, i 1754 fik Kunstakademiet sin fundats, og i 1757 åbnede Frederiks Hospital for fattige syge.',
+        fact: 'Teatret åbnede i 1748. På Frederik 5.s fødselsdag i 1754 godkendte han Kunstakademiets regler. Tre år senere slog Frederiks Hospital dørene op.',
       },
     ],
   },
@@ -129,17 +141,21 @@ export default [
       {
         kind: 'seal',
         title: 'Tryk uden tilladelse',
+        context:
+          'Struensee var kongens personlige læge og blev hans rådgiver. Dengang kunne en embedsmand standse en bog, allerede før den kom i trykken. Den kontrol hed forhåndscensur.',
         prompt:
-          'Det er 1770. Din livlæge Struensee får ophævet forhåndscensuren. Tryk de første ark, når valsen passerer guldfeltet.',
+          'Det er 1770. Din livlæge Struensee får ophævet forhåndscensuren. Tryk de første ark, når mærket er i det orange felt.',
         mark: 'Tryk et ark',
-        hint: 'Vent ved kanten af guldfeltet. Hver træffer giver et nyt ark.',
-        fact: 'Nu kunne en tekst gå i trykken uden en censors godkendelse først. Snart udkom også grove angreb på Struensee selv. Friheden blev hurtigt begrænset.',
+        hint: 'Vent ved kanten af det orange felt. Hver træffer giver et nyt ark.',
+        fact: 'Bogtrykkerne fik travlt. Snart udkom der også skrifter med grove angreb på Struensee selv. Allerede året efter blev trykkefriheden begrænset.',
       },
       {
         kind: 'order',
         title: 'Hvem har magten?',
+        context:
+          'Kongens tillid gav lægen Struensee magt. I 1772 blev han væltet ved et kup. I 1784 overtog kronprinsen styringen. Han støttede senere opgøret med stavnsbåndet, der holdt bønderne fast på godset.',
         prompt:
-          'Hoffets dagbog er faldet fra hinanden. Læg bladene i orden fra livlægens vej til magten til kronprinsens landboreformer.',
+          'Hoffets dagbog er faldet fra hinanden. Læg bladene i orden fra livlægens vej til magten til reformerne på landet.',
         items: [
           'Struensee får kongens tillid',
           'Et kup fælder livlægen',
@@ -147,7 +163,7 @@ export default [
           'Stavnsbåndet begynder at løsne sig',
         ],
         hint: 'Livlægen falder i 1772. Kronprinsen tager magten i 1784 og støtter reformerne.',
-        fact: 'I 1788 begyndte en gradvis ophævelse af stavnsbåndet. Først i 1800 var de sidste mænd løst fra båndet til deres fødegods.',
+        fact: 'I 1788 begyndte afviklingen af stavnsbåndet. Først i 1800 kunne de sidste mænd frit flytte fra det gods, hvor de var født.',
       },
     ],
   },
@@ -167,6 +183,8 @@ export default [
       {
         kind: 'weigh',
         title: 'Penge ombyttes',
+        context:
+          'Staten trykte så mange sedler for at betale for krigen, at priserne løb løbsk. Ved vekselbordet går der syv sedler til én handel, seks gamle fra kunden og én ny fra banken.',
         prompt:
           'Det er 1813. Én ny rigsbankdaler svarer til seks gamle papirdalere. Fordel spillets sedler, så du har samme værdi på hver side.',
         left: 'Gamle sedler',
@@ -174,11 +192,13 @@ export default [
         factor: [1, 6],
         total: 14,
         hint: 'For hver ny seddel skal du have seks gamle. To nye svarer til tolv gamle.',
-        fact: 'Ved pengereformen i 1813 blev seks rigsdaler i gamle kurantsedler vekslet til én rigsbankdaler. Krisen kaldes statsbankerotten.',
+        fact: 'Krisen kaldes statsbankerotten. I 1813 oprettede staten en ny bank, Rigsbanken, for at få styr på pengene. Fem år senere tog Nationalbanken over.',
       },
       {
         kind: 'sort',
         title: 'Post efter Kielerfreden',
+        context:
+          'Kiel er en havneby i det nuværende Nordtyskland. Her blev det aftalt, at de norske havnebyer Bergen og Trondheim skulle følge resten af Norge. Øerne i Nordatlanten beholdt deres danske konge.',
         prompt:
           'I 1814 må du afstå Norge til Sveriges konge. Island, Færøerne og Grønland bliver hos Danmark. Fordel posten.',
         bins: ['Norge', 'Hos Danmark'],
@@ -190,7 +210,7 @@ export default [
           ['Færøerne', 1],
         ],
         hint: 'Bergen og Trondheim er norske byer. De tre andre bliver hos Danmark.',
-        fact: 'Nordmændene vedtog deres egen grundlov på Eidsvoll i maj. Senere samme år gik Norge i union med Sverige og beholdt en revideret grundlov.',
+        fact: 'I maj 1814 vedtog nordmændene deres egen grundlov på Eidsvoll. De beholdt den med nogle ændringer, da Norge og Sverige fik fælles konge.',
       },
     ],
   },
@@ -202,7 +222,7 @@ export default [
     intro:
       'Du arver tronen efter din fætter Frederik 6. Som Christian 8. bliver du den sidste danske konge, der regerer enevældigt fra først til sidst.',
     legacy:
-      'Flere og flere forlangte politisk indflydelse. De rådgivende stænderforsamlinger kunne komme med forslag, men kongen havde stadig det sidste ord.',
+      'Flere og flere forlangte politisk indflydelse. I de såkaldte stænderforsamlinger kunne valgte repræsentanter foreslå nye love, men kongen havde det sidste ord.',
     transition:
       'Da du dør i januar 1848, arver din søn Frederik 7. enevælden. I løbet af få uger strømmer nyheder om revolutioner gennem Europa.',
     relic: 'Togbilletten til Roskilde',
@@ -210,17 +230,21 @@ export default [
       {
         kind: 'puzzle',
         title: 'To navne, ét ansigt',
+        context:
+          'Efter freden i Kiel ville mange i Norge selv vælge landets leder. Valget faldt på en dansk prins. Da Norge og Sverige senere fik fælles konge, måtte prinsen give afkald på den norske trone.',
         prompt:
           'Saml portrættet af den norske konge Christian Frederik, som blev dansk konge et kvart århundrede senere.',
         puzzleType: 'portrait',
         hint: 'Se på forlægget. Begynd med øjnene, og følg ansigtets kontur ned mod kraven.',
-        fact: 'I maj 1814 valgte den norske rigsforsamling Christian Frederik til konge. Han abdicerede allerede i oktober. I 1839 fik han den danske krone.',
+        fact: 'I Norge regerede Christian Frederik kun fra maj til oktober 1814. I Danmark sad han på tronen fra 1839 til sin død i januar 1848.',
       },
       {
         kind: 'dial',
         title: 'Afgang fra København',
+        context:
+          'På Sjællands første jernbane trak damplokomotiver vognene vestpå fra København til Roskilde. Christian 8. arvede tronen i 1839, så det første år efter kongeskiftet er 1840.',
         prompt:
-          'Sæt årstallet på billetten til Roskilde. Det første tog på strækningen kører otte år efter din danske tronbestigelse i 1839.',
+          'Du blev konge i Danmark i 1839. Læg otte til årstallet for at finde det år, banen til Roskilde åbnede.',
         min: 1840,
         max: 1850,
         step: 1,
@@ -247,21 +271,25 @@ export default [
       {
         kind: 'chain',
         title: 'Fra gaden til Grundloven',
+        context:
+          'I marts 1848 gik københavnerne i optog til kongen og krævede en ny regering. De nye ministre fremlagde et udkast til en grundlov. En forsamling drøftede forslaget, før kongen skrev under.',
         prompt:
           'Folkemængden nærmer sig Christiansborg. Husk rækken af begivenheder, der fører frem til din underskrift den 5. juni 1849.',
         steps: ['Folketog', 'Ny regering', 'Grundlovsforslag', 'Underskrift'],
         hint: 'Optoget kommer først. Så danner kongen regering, og arbejdet med grundloven begynder.',
-        fact: 'Junigrundloven satte grænser for kongens magt. Lovene skulle nu vedtages af både kongen og Rigsdagen, der bestod af Folketinget og Landstinget.',
+        fact: 'Junigrundloven satte grænser for kongens magt. Folketinget og Landstinget skulle vedtage et lovforslag. Kongen skulle derefter godkende det, før det blev til lov.',
       },
       {
         kind: 'pick',
         title: 'Hvem står på valglisten?',
+        context:
+          'At have egen husstand betød at holde sit eget hjem, også til leje. En tjenestekarl kunne bo og spise hos bonden og høre til hans husstand. En svend er en udlært håndværker.',
         prompt:
-          'Find en mand på mindst 30 år. Tjenestefolk uden egen husstand er udelukket. Alle opfylder de øvrige valgkrav.',
+          'Kun mænd fra 30 år kan stemme. Tjenestefolk uden egen husstand er udelukket. Alle opfylder de øvrige krav. Hvem får valgret?',
         options: [
           'Syerske, 42 år, egen husstand',
           'Svend, 27 år, egen husstand',
-          'Skomager, 34 år, egen husstand',
+          'Mandlig skomager, 34 år, egen husstand',
           'Tjenestekarl, 39 år, ingen egen husstand',
         ],
         correct: [2],
@@ -286,6 +314,8 @@ export default [
       {
         kind: 'pair',
         title: 'Europas svigerfar',
+        context:
+          'Alexandra giftede sig med Storbritanniens kommende konge, Dagmar med Ruslands kommende kejser. Grækenland valgte Vilhelm til konge under navnet Georg. Den danske trone ventede på Frederik.',
         prompt:
           'Familien samles på Fredensborg. Læg et hjemrejsekort ved hver kuvert. Hvilket land blev dit barn konge, dronning eller kejserinde i?',
         pairs: [
@@ -294,14 +324,16 @@ export default [
           ['Vilhelm, kaldet Georg', 'Grækenland'],
           ['Frederik', 'Danmark'],
         ],
-        hint: 'Dagmar blev zarina. Georg fik trone i Athen, og Alexandra giftede sig med Edward.',
+        hint: 'Dagmar blev russisk kejserinde. Georg regerede i Athen, og Alexandra boede i London.',
         fact: 'De mange forbindelser gav Christian 9. tilnavnet Europas svigerfar. Dronning Louise spillede en stor rolle i familiens ægteskaber.',
       },
       {
         kind: 'pick',
         title: 'Et flertal imod dig',
+        context:
+          'Ved systemskiftet i 1901 måtte kongen bøje sig for Folketingets flertal. Et mandat er en plads i salen. Fem af ni er et flertal, og i spillet tæller kun sikre afvisninger imod regeringen.',
         prompt:
-          'En regering må ikke have et flertal imod sig. Hvilke to kandidater kan danne regering i spillets Folketing med ni mandater?',
+          'En regering må ikke have et flertal imod sig. Hvilke to forslag til regering kan gå an i spillets Folketing med ni mandater?',
         options: [
           '2 støtter, 5 afviser, 2 uafklarede',
           '5 støtter, 4 afviser',
@@ -309,7 +341,7 @@ export default [
           '3 støtter, 6 afviser',
         ],
         correct: [1, 2],
-        hint: 'En kandidat er ude, hvis mindst fem allerede afviser regeringen.',
+        hint: 'Et forslag falder, hvis fem eller flere afviser det.',
         fact: 'I 1901 fik Venstre regeringsmagten. Princippet om, at en regering ikke kan sidde med et flertal i Folketinget imod sig, kom i Grundloven i 1953.',
       },
     ],
@@ -330,6 +362,8 @@ export default [
       {
         kind: 'sort',
         title: 'To slags stemmeurner',
+        context:
+          'Byrådet i en by som Aarhus og sognerådet på landet tog sig af lokale sager som skoler og veje. Folketinget og Landstinget udgjorde tilsammen Rigsdagen, som vedtog love for hele landet.',
         prompt:
           'I 1909 kan kvinder for første gang stemme ved kommunalvalg i hele Danmark. Hvilke valg er lokale, og hvilke må vente?',
         bins: ['Lokalt i 1909', 'Må vente'],
@@ -345,6 +379,8 @@ export default [
       {
         kind: 'budget',
         title: 'Selandia lægger fra kaj',
+        context:
+          'På værftet Burmeister & Wain i København byggede man Selandia til at sejle med både passagerer og gods. I lastrummet er et parti en hel sending af samme vare. Hver kasse tager én plads.',
         prompt:
           'København, 1912. Motorskibet Selandia skal til Asien. Fyld de sidste 20 pladser i spillets lastrum uden at dele et parti.',
         target: 20,
@@ -376,6 +412,8 @@ export default [
       {
         kind: 'dial',
         title: 'Grænsen flytter sig',
+        context:
+          'I Nordslesvig, som vi i dag kalder Sønderjylland, stod valget mellem Danmark og Tyskland. Procent betyder ud af hundrede. Deler man hundrede stemmer i fire lige store bunker, er der 25 i hver.',
         prompt:
           'I 1920 vælger omtrent tre ud af fire vælgere i den nordlige zone Danmark. Vis det afrundede resultat i procent.',
         min: 0,
@@ -389,6 +427,8 @@ export default [
       {
         kind: 'order',
         title: 'Fire fotografier',
+        context:
+          'Kvinder stemte ved rigsdagsvalget i 1918. I 1920 kom Sønderjylland tilbage til Danmark. Tyskland besatte landet i 1940. Fem år senere bragte den britiske radio BBC nyheden om befrielsen.',
         prompt:
           'Sæt billederne fra familiens album i tidsorden. Start med kvindernes første valg til Rigsdagen, og slut med lysene i vinduerne.',
         items: [
@@ -418,6 +458,8 @@ export default [
       {
         kind: 'puzzle',
         title: 'Sømanden på tronen',
+        context:
+          'Frederiks far gjorde tjeneste i hæren. Selv valgte Frederik flåden og fik som mange andre søfolk tatoveringer på sine rejser. Under uniformen gemte sig blandt andet en stor drage.',
         prompt:
           'Saml portrættet af søofficeren, som blev konge og havde en helt særlig interesse for klassisk musik.',
         puzzleType: 'portrait',
@@ -427,6 +469,8 @@ export default [
       {
         kind: 'pick',
         title: 'En ny arvefølge',
+        context:
+          'Tronfølgeloven afgør, hvem der arver kronen, når en regent dør eller går af. Når kronen går til en af kongens døtre, står den ældste datter forrest i rækken.',
         prompt:
           'I 1953 får døtre arveret efter sønner, men før kongens brødre. Du har ingen sønner. Hvem er nu først i køen?',
         options: [
@@ -447,7 +491,7 @@ export default [
     years: '1972–2024',
     hook: 'Bind landsdelene sammen, og hold en nytårstale.',
     intro:
-      'Du efterfølger din far, Frederik 9. Under dig stemmer danskerne om EF, Grønland får hjemmestyre og senere selvstyre, og rejsetiden mellem landsdelene skrumper.',
+      'Du efterfølger din far, Frederik 9. Danmark går med i det europæiske samarbejde EF, Grønland får mere selvstyre, og rejsetiden mellem landsdelene skrumper.',
     legacy:
       'Margrethe 2. har både tegnet kostumer til ballet og klippet papir. Hendes farverige scenografi har blandt andet kunnet ses på Pantomimeteatret i Tivoli.',
     transition:
@@ -457,6 +501,8 @@ export default [
       {
         kind: 'weigh',
         title: 'Bro over Storebælt',
+        context:
+          'Storebælt skiller Fyn fra Sjælland. Før den faste forbindelse måtte både tog og biler med færgen. I modellen kan fem lodder holde hinanden i balance, hvis fire er små og ét er stort.',
         prompt:
           'Fordel 15 lodder på spillets model af Storebæltsbroen, så begge sider bærer lige meget. Et stort lod vejer som fire små.',
         left: 'Små lodder',
@@ -469,11 +515,13 @@ export default [
       {
         kind: 'chain',
         title: 'En ganske særlig nytårsaften',
+        context:
+          'Efter operationen overvejede dronningen, om næste generation skulle tage over. Så meddelte hun sin abdikation. Det betyder, at hun frivilligt gav tronen videre. Derpå takkede hun befolkningen.',
         prompt:
           'Den 31. december 2023 sidder danskerne foran skærmen. Husk rækkefølgen af emner i den sidste del af din tale.',
         steps: ['Rygoperation', 'Tid til skifte', 'Abdikation', 'Tak til folket'],
         hint: 'Operationen gav tid til eftertanke. Så fulgte beslutningen og takken.',
-        fact: 'I nytårstalen fortalte dronningen, at en rygoperation havde givet anledning til overvejelser om fremtiden. Så kom nyheden om tronskiftet.',
+        fact: 'Der var gået over 800 år, siden en dansk regent sidst frivilligt gav afkald på tronen. I 1146 trak Erik Lam sig tilbage til et kloster.',
       },
     ],
   },
@@ -493,6 +541,8 @@ export default [
       {
         kind: 'cipher',
         title: 'Ordene fra balkonen',
+        context:
+          'En ny konges valgsprog kaldes også et kongeord. Her begynder hvert led med »for«. Det første ord er flertalsformen af »forbundet«, hvor endelsen »et« bliver til »ne«.',
         prompt:
           'Find første ord i dit kongeord. Det betyder, at vi hænger sammen. Resten lyder »forpligtet, for Kongeriget Danmark«.',
         word: 'FORBUNDNE',
@@ -502,6 +552,8 @@ export default [
       {
         kind: 'order',
         title: 'Fra sten til skærm',
+        context:
+          'Gorms sten til hustruen Thyra er fra 900-tallet. I 1397 blev Erik kronet som fælles konge i Kalmar. I 1660 fik kongen hele magten, kaldet enevælde. Grundloven afløste den i 1849. Frederik 10. blev konge i 2024.',
         prompt:
           'Saml fem øjeblikke fra din rejse gennem danmarkshistorien. Begynd i Jelling, og slut på Christiansborgs balkon.',
         items: [

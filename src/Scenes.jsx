@@ -1,45 +1,90 @@
-import React, { useState } from 'react'
-import { ArrowRight, CircleHelp, BookOpen, ChevronDown, Check, RotateCcw } from 'lucide-react'
+import React, { useState, useRef } from 'react'
+import {
+  ArrowRight,
+  CircleHelp,
+  BookOpen,
+  ChevronDown,
+  Check,
+  RotateCcw,
+  BookA,
+  Lightbulb,
+  Trophy,
+  Star,
+} from 'lucide-react'
 import { art, Art, Portrait, Kicker, Stars, Primary, Coin } from './UI'
 import { getRuler, total } from './content'
 import { games } from './Games'
-import { starsFor, gold, sum } from './progress'
+import { starsFor, gold, sum, calculate } from './progress'
+import { instructions, extraInstructions } from './knowledge'
 import bonusGames from './content/bonus'
 import './game.css'
 export function taskFor(run) {
   return run.bonus ? bonusGames[run.id] : getRuler(run.id).tasks[run.step]
 }
-export function Challenge({ r, run, onWin, onMiss, onHelp }) {
+export function Challenge({ r, run, onWin, onMiss, onHelp, dictionary }) {
   const t = taskFor(run),
     Game = games[t.kind],
     gorm = r.id === 1
   const [error, setError] = useState(''),
-    [nonce, restart] = useState(0)
+    [nonce, restart] = useState(0),
+    [helpOpen, showHelp] = useState(run.help)
+  const background = useRef(null)
+  const penalty = calculate(run.misses, false) - calculate(run.misses, true)
+  const scrollToNotice = () =>
+    requestAnimationFrame(() =>
+      document.querySelector('.message')?.scrollIntoView({ block: 'nearest' })
+    )
   function miss(msg) {
     onMiss()
     setError(msg)
-    requestAnimationFrame(() =>
-      document.querySelector('.message .error')?.scrollIntoView({ block: 'nearest' })
-    )
+    if (['order', 'pick', 'sort', 'pair', 'cipher', 'dial'].includes(t.kind)) {
+      background.current.open = true
+      requestAnimationFrame(() => background.current?.scrollIntoView({ block: 'nearest' }))
+    }
+    scrollToNotice()
   }
-  const [hintShown, setHint] = useState(run.help)
   const assists = (
     <button
       className="helper"
-      aria-expanded={hintShown}
+      aria-expanded={helpOpen}
+      aria-controls="help"
       onClick={() => {
-        setHint(!hintShown)
-        if (!hintShown) onHelp()
+        showHelp(!helpOpen)
+        if (!helpOpen) scrollToNotice()
       }}
     >
       <CircleHelp />
-      {hintShown ? 'Skjul hjælp' : run.help ? 'Vis hjælp' : 'Hjælp'}
+      {helpOpen ? 'Skjul hjælp' : 'Hjælp'}
     </button>
   )
   const status = (
-    <div className="message" aria-live="polite">
-      {error && <p className="error">{error}</p>}
-      {hintShown && <p id="hint">{t.hint}</p>}
+    <div className="message">
+      {error && (
+        <p className="error" role="alert">
+          {error}
+        </p>
+      )}
+      <div id="help" hidden={!helpOpen}>
+        <strong>Sådan gør du</strong>
+        <p>{run.bonus ? extraInstructions[r.id] : instructions[t.kind]}</p>
+        {run.help && (
+          <p id="hint" role="status">
+            <b>Spor</b> · {t.hint}
+          </p>
+        )}
+        <div className="helpActions">
+          <button onClick={dictionary}>
+            <BookA />
+            Ordbog
+          </button>
+          {!run.help && (
+            <button onClick={onHelp}>
+              <Lightbulb />
+              Vis spor{penalty > 0 ? ' · −' + penalty + ' mønter' : ''}
+            </button>
+          )}
+        </div>
+      </div>
     </div>
   )
   return (
@@ -53,40 +98,49 @@ export function Challenge({ r, run, onWin, onMiss, onHelp }) {
         ) : (
           <>
             <Art name={'land' + r.land} className="scene" />
-            <Art name={r.id} className="sceneKing" />
+            <Art name={r.id} className={'sceneKing' + (r.id > 6 ? ' archive' : '')} />
           </>
         )}
         <div className="setting">
-          <Kicker>{r.era}</Kicker>
+          <Kicker>
+            {r.era} <span>{r.years}</span>
+          </Kicker>
           <h2>{r.name}</h2>
-          <div className="period">{r.years}</div>
           <p>{r.intro}</p>
         </div>
       </aside>
       <div className="board">
         <Kicker>
           {r.name}
-          <span>·</span>
-          {run.bonus ? 'Bonus' : run.step + 1 + ' / 2'}
+          <span>{run.bonus ? 'Bonus' : run.step + 1 + ' / 2'}</span>
         </Kicker>
         <h1>{t.title}</h1>
-        {gorm ? (
-          <div className="stoneSpace" />
-        ) : (
-          <div className="stageArt">
-            <Art name={'r' + r.id} />
-          </div>
-        )}
-        {!gorm && !run.bonus && (
-          <details className="prologue" open={run.step === 0}>
-            <summary>
-              <BookOpen size={16} />
-              {r.years} <ChevronDown size={16} />
-            </summary>
-            <p>{run.step === 0 ? r.intro : r.legacy}</p>
-          </details>
-        )}
         <p className="prompt">{t.prompt}</p>
+        <details ref={background} className="context" open={t.kind === 'runes'}>
+          <summary>
+            <BookOpen />
+            {t.contextTitle || 'Baggrund'}
+            <ChevronDown className="expand" />
+          </summary>
+          <div className="contextBody">
+            <p>{t.context}</p>
+            {t.kind !== 'runes' && (
+              <div className="references">
+                <button onClick={dictionary}>
+                  <BookA />
+                  Slå ord op
+                </button>
+                <details className="miniBio">
+                  <summary>
+                    Om {r.name} <ChevronDown size={16} />
+                  </summary>
+                  <p>{r.intro}</p>
+                  <p>{r.legacy}</p>
+                </details>
+              </div>
+            )}
+          </div>
+        </details>
         {status}
         <div
           className="game"
@@ -144,7 +198,7 @@ export function Fact({ r, result, proceed }) {
         <p>{t.fact}</p>
         {!!result.unlocked?.length && (
           <div className="badgeWon">
-            <Art name="trophy" />
+            <Trophy />
             Ny bedrift · {result.unlocked.join(' · ')}
           </div>
         )}
@@ -175,7 +229,7 @@ export function Succession({ r, result, start, finish, bonus, p }) {
     <main className="story succession">
       <div className="storyContent">
         <div className="passing">
-          <Portrait id={r.id} active />
+          <Portrait id={r.id} />
           {next && (
             <>
               <ArrowRight />
@@ -189,14 +243,14 @@ export function Succession({ r, result, start, finish, bonus, p }) {
         <h1>{next ? next.name : 'Fra Gorm til i dag'}</h1>
         <p>{r.transition}</p>
         {next ? (
-          <>
+          <div className="summaryScore">
             <Stars n={starsFor(score)} />
             <div className="purse">
               <Coin value={score} />
             </div>
-          </>
+          </div>
         ) : (
-          <div className="finalScore">
+          <div className="finalScore summaryScore">
             <div>54 skatte · {sum(p.stars)} af 162 stjerner</div>
             <div className="purse">
               <Coin value={gold(p)} />
@@ -208,15 +262,12 @@ export function Succession({ r, result, start, finish, bonus, p }) {
             {score > result.previous ? 'Ny rekord' : 'Bedste resultat · ' + result.previous + ' mønter'}
           </div>
         )}
-        <div className="flourish">
-          <i />
-        </div>
         <Primary onClick={next ? () => start(next.id) : finish}>
           {next ? 'Spil som ' + name : 'Se dine skatte'}
         </Primary>
         {bonusGames[r.id] && (
           <button className="bonusLink" onClick={bonus}>
-            <Art name="star" />
+            <Star />
             Bonusspil · {bonusGames[r.id].title}
           </button>
         )}
